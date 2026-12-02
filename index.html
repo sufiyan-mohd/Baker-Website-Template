@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFBF5" />
+  <meta
+    name="description"
+    content="Soléa Bakehouse — Sunlit modern patisserie crafting 48-hour sourdough, laminated viennoiserie, and seasonal fruit pastries baked fresh every morning."
+  />
+  <title>Soléa Bakehouse — Sunlit Modern Patisserie</title>
+
+  <!-- Performance: Preconnect to Google Fonts (Lighthouse & Chrome Modern Web Guidance) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,50..100,0..1,300..700;1,9..144,50..100,0..1,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            apricot: '#FF7340',
+            'apricot-deep': '#E85D2A',
+            olive: '#172713',
+            'olive-soft': '#24381F',
+            pistachio: '#56AA69',
+            'pistachio-deep': '#3F8C51',
+            seashell: '#FFCFC4',
+            'seashell-soft': '#FFE5DF',
+            flour: '#FFFBF5',
+            'flour-warm': '#F7EFE4',
+          },
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — Sanzo Wada Palette & Golden Ratio (φ = 1.618)
+       ========================================================================== */
+    :root {
+      /* Sanzo Wada Color System */
+      --color-primary: #FF7340;       /* Apricot Orange (Collection 2, #25) */
+      --color-secondary: #172713;     /* Deep Slate Olive (Collection 3, #23) */
+      --color-complement: #56AA69;    /* Pistachio Green (Collection 3, #12) */
+      --color-supporting: #FFCFC4;    /* Seashell Pink (Collection 2, #5) */
+      --color-canvas: #FFFBF5;        /* Warm Flour White */
+      --color-canvas-warm: #F6EDE2;
+
+      /* Golden Ratio Typography Scale */
+      --text-hero: clamp(3.15rem, 6.4vw, 6.35rem);
+      --text-h1: clamp(2.2rem, 4vw, 4.15rem);
+      --text-h2: clamp(1.7rem, 2.6vw, 2.625rem);
+      --text-h3: 1.5rem;
+      --text-body-lg: clamp(1.1rem, 1.3vw, 1.25rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      /* Golden Ratio Spacing System (4px base × φ steps) */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 20px;
+      --space-5: 32px;
+      --space-6: 52px;
+      --space-7: 84px;
+      --space-8: clamp(84px, 9.5vw, 136px);
+
+      /* Concentric Squircle Radii (R_outer = R_inner + padding) */
+      --radius-squircle-lg: 32px;
+      --radius-squircle-md: 24px;
+      --radius-squircle-sm: 16px;
+      --radius-pill: 9999px;
+
+      /* Apple-Inspired Motion Curves */
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      /* Layout */
+      --container-max: 1360px;
+      --gutter: clamp(20px, 4vw, 52px);
+    }
+
+    /* ==========================================================================
+       2. BASE & MODERN WEB TYPOGRAPHY (Chrome Modern Web Guidance)
+       ========================================================================== */
+    html {
+      background-color: var(--color-canvas);
+      color: var(--color-secondary);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      color-scheme: light;
+    }
+
+    body {
+      overflow-x: clip;
+      background-color: var(--color-canvas);
+      color: var(--color-secondary);
+    }
+
+    ::selection {
+      background-color: var(--color-supporting);
+      color: var(--color-secondary);
+    }
+
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: 'SOFT' 85, 'WONK' 1;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible Focus Ring (Apple HIG & Vercel Web Design Guidelines) */
+    :focus-visible {
+      outline: 2.5px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    .container-solea {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Below-the-fold rendering optimization (Chrome Modern Web Guidance) */
+    .cv-auto {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 720px;
+    }
+
+    /* ==========================================================================
+       3. SQUIRCLE GEOMETRY (Progressive Enhancement: corner-shape: squircle)
+       ========================================================================== */
+    .squircle-lg {
+      border-radius: var(--radius-squircle-lg);
+    }
+    .squircle-md {
+      border-radius: var(--radius-squircle-md);
+    }
+    .squircle-sm {
+      border-radius: var(--radius-squircle-sm);
+    }
+
+    @supports (corner-shape: squircle) {
+      .squircle-lg,
+      .squircle-md,
+      .squircle-sm {
+        corner-shape: squircle;
+      }
+    }
+
+    /* ==========================================================================
+       4. LIQUID GLASS — Selective Optical Material (Navbar, Sheet, Modal Only)
+       Two-layer model: translucent tint + specular top/bottom rim + backdrop blur
+       Never stacked on glass; never applied to content cards.
+       ========================================================================== */
+    .liquid-glass-bar {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 251, 245, 0.78) 0%,
+        rgba(255, 251, 245, 0.62) 100%
+      );
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 12px 32px -12px rgba(23, 39, 19, 0.14),
+        0 2px 6px rgba(23, 39, 19, 0.05),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.9),
+        inset 0 -1px 0 rgba(23, 39, 19, 0.06);
+      transition:
+        background-color 300ms var(--ease-spring),
+        box-shadow 300ms var(--ease-spring),
+        transform 300ms var(--ease-spring);
+    }
+
+    .liquid-glass-bar.is-scrolled {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 251, 245, 0.88) 0%,
+        rgba(255, 251, 245, 0.74) 100%
+      );
+      box-shadow:
+        0 18px 42px -14px rgba(23, 39, 19, 0.18),
+        0 2px 8px rgba(23, 39, 19, 0.06),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(23, 39, 19, 0.08);
+    }
+
+    .liquid-glass-control {
+      background: rgba(255, 251, 245, 0.74);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 8px 24px -8px rgba(23, 39, 19, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(23, 39, 19, 0.06);
+    }
+
+    .liquid-glass-sheet {
+      background: linear-gradient(
+        165deg,
+        rgba(255, 251, 245, 0.92) 0%,
+        rgba(255, 247, 240, 0.84) 100%
+      );
+      -webkit-backdrop-filter: blur(28px) saturate(175%);
+      backdrop-filter: blur(28px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 28px 64px -18px rgba(23, 39, 19, 0.24),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+
+    /* ==========================================================================
+       5. GOLDEN RATIO SPLIT GRIDS (61.8% / 38.2%)
+       ========================================================================== */
+    .golden-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .golden-split {
+        grid-template-columns: 1.618fr 1fr;
+        gap: var(--space-7);
+      }
+      .golden-split-reverse {
+        grid-template-columns: 1fr 1.618fr;
+      }
+    }
+
+    /* ==========================================================================
+       6. FEATURED MENU CAROUSEL — 3-Visible Center-Focus Scaling Engine
+       Smooth GPU-only transforms (translateX + scale + opacity)
+       ========================================================================== */
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      overflow-x: clip;
+      overflow-y: visible;
+      touch-action: pan-y;
+      user-select: none;
+      contain: layout style;
+    }
+
+    @media (min-width: 640px) {
+      .carousel-stage {
+        height: 495px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .carousel-stage {
+        height: 555px;
+      }
+    }
+
+    .carousel-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(56vw, 232px);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+      transition:
+        transform 480ms var(--ease-spring),
+        opacity 420ms var(--ease-spring);
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .carousel-card {
+        width: min(36vw, 310px);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .carousel-card {
+        width: 345px;
+      }
+    }
+
+    /* Slot states assigned dynamically via JS for circular 3-visible display */
+    .carousel-card[data-slot="center"] {
+      z-index: 30;
+      opacity: 1;
+      transform: translate3d(-50%, -50%, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    .carousel-card[data-slot="left"] {
+      z-index: 20;
+      opacity: 0.72;
+      transform: translate3d(calc(-50% - 104%), -50%, 0) scale(0.84);
+      pointer-events: auto;
+    }
+
+    .carousel-card[data-slot="right"] {
+      z-index: 20;
+      opacity: 0.72;
+      transform: translate3d(calc(-50% + 104%), -50%, 0) scale(0.84);
+      pointer-events: auto;
+    }
+
+    .carousel-card[data-slot="far-left"] {
+      z-index: 10;
+      opacity: 0;
+      transform: translate3d(calc(-50% - 185%), -50%, 0) scale(0.72);
+      pointer-events: none;
+    }
+
+    .carousel-card[data-slot="far-right"] {
+      z-index: 10;
+      opacity: 0;
+      transform: translate3d(calc(-50% + 185%), -50%, 0) scale(0.72);
+      pointer-events: none;
+    }
+
+    .carousel-card[data-slot="hidden"] {
+      z-index: 5;
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0) scale(0.68);
+      pointer-events: none;
+    }
+
+    /* On mobile, show one complete center card with ~half of adjacent cards peeking on both sides */
+    @media (max-width: 639px) {
+      .carousel-card[data-slot="left"] {
+        transform: translate3d(calc(-50% - 92%), -50%, 0) scale(0.84);
+        opacity: 0.65;
+      }
+      .carousel-card[data-slot="right"] {
+        transform: translate3d(calc(-50% + 92%), -50%, 0) scale(0.84);
+        opacity: 0.65;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .carousel-card {
+        width: 390px;
+      }
+    }
+
+    .carousel-card[data-slot="center"] .carousel-surface {
+      box-shadow:
+        0 28px 60px -22px rgba(23, 39, 19, 0.22),
+        0 4px 14px -4px rgba(23, 39, 19, 0.08);
+      border-color: rgba(23, 39, 19, 0.14);
+    }
+
+    .carousel-card[data-slot="left"] .carousel-surface,
+    .carousel-card[data-slot="right"] .carousel-surface {
+      box-shadow: 0 12px 28px -16px rgba(23, 39, 19, 0.14);
+    }
+
+    .carousel-card:not([data-slot="center"]) .center-only-meta {
+      opacity: 0;
+      max-height: 0;
+      margin-top: 0;
+      overflow: hidden;
+      transition: opacity 220ms var(--ease-spring), max-height 260ms var(--ease-spring);
+    }
+
+    .carousel-card[data-slot="center"] .center-only-meta {
+      opacity: 1;
+      max-height: 68px;
+      transition: opacity 320ms var(--ease-spring) 60ms, max-height 320ms var(--ease-spring);
+    }
+
+    /* Contact Section Preset Pill States */
+    .wa-preset-btn {
+      background-color: var(--color-canvas);
+      color: var(--color-secondary);
+      border: 1px solid rgba(23, 39, 19, 0.15);
+    }
+
+    .wa-preset-btn.is-selected {
+      background-color: var(--color-secondary);
+      color: var(--color-canvas);
+      border-color: var(--color-secondary);
+    }
+
+    .wa-preset-btn:hover {
+      background-color: rgba(255, 207, 196, 0.65);
+      color: #172713;
+      border-color: rgba(23, 39, 19, 0.22);
+    }
+
+    /* ==========================================================================
+       7. BUTTONS, PLACEHOLDERS, HAMBURGER & MOTION
+       ========================================================================== */
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: var(--color-canvas);
+      box-shadow:
+        0 10px 24px -10px rgba(255, 115, 64, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition:
+        background-color 220ms var(--ease-snappy),
+        transform 220ms var(--ease-snappy),
+        box-shadow 220ms var(--ease-snappy);
+    }
+
+    .btn-primary:hover {
+      background-color: #E85D2A;
+      transform: translateY(-1px);
+      box-shadow:
+        0 14px 28px -10px rgba(232, 93, 42, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--color-secondary);
+      border: 1.5px solid rgba(23, 39, 19, 0.2);
+      transition:
+        background-color 220ms var(--ease-snappy),
+        border-color 220ms var(--ease-snappy),
+        transform 220ms var(--ease-snappy);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 207, 196, 0.45);
+      border-color: rgba(23, 39, 19, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Clearly identifiable photography asset placeholders */
+    .photo-placeholder {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--color-canvas-warm);
+      border: 1px dashed rgba(23, 39, 19, 0.14);
+    }
+
+    .placeholder-tag {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 10;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: rgba(23, 39, 19, 0.72);
+      background: rgba(255, 251, 245, 0.84);
+      border: 1px solid rgba(23, 39, 19, 0.08);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Animated 2-Line Hamburger -> X Icon */
+    .hamburger-icon {
+      position: relative;
+      width: 20px;
+      height: 14px;
+      display: inline-block;
+    }
+
+    .hamburger-line {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      transform-origin: center;
+      transition: transform 320ms var(--ease-spring);
+    }
+
+    .hamburger-line--top {
+      top: 3px;
+    }
+
+    .hamburger-line--bottom {
+      bottom: 3px;
+    }
+
+    #mobile-menu-btn[aria-expanded="true"] .hamburger-line--top {
+      transform: translateY(3px) rotate(45deg);
+    }
+
+    #mobile-menu-btn[aria-expanded="true"] .hamburger-line--bottom {
+      transform: translateY(-3px) rotate(-45deg);
+    }
+
+    /* Smooth Mobile Drawer Entrance & Exit */
+    .mobile-drawer {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 260ms var(--ease-spring),
+        transform 320ms var(--ease-spring),
+        visibility 260ms;
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Live Bake Indicator Pulse */
+    .live-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background-color: rgba(86, 170, 105, 0.35);
+      animation: soleaPulse 2.4s ease-out infinite;
+    }
+
+    @keyframes soleaPulse {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      70%, 100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    /* Hero Staggered Entrance & Gentle Floating Badge */
+    .hero-enter {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroFadeUp 760ms var(--ease-spring) forwards;
+    }
+
+    .hero-enter-1 { animation-delay: 60ms; }
+    .hero-enter-2 { animation-delay: 140ms; }
+    .hero-enter-3 { animation-delay: 220ms; }
+    .hero-enter-4 { animation-delay: 300ms; }
+    .hero-enter-visual { animation-delay: 180ms; }
+
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-float {
+      animation: heroFloat 5.5s ease-in-out infinite;
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Scroll Reveal Choreography */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 680ms var(--ease-spring),
+        transform 680ms var(--ease-spring);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 100ms; }
+    .reveal-delay-2 { transition-delay: 190ms; }
+
+    /* Accessibility: Strictly Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .hero-enter {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-flour text-olive antialiased selection:bg-seashell selection:text-olive">
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-olive focus:text-flour focus:text-sm focus:font-semibold"
+  >
+    Skip to main content
+  </a>
+
+  <!-- ========================================================================
+       A. FLOATING LIQUID GLASS NAVIGATION BAR
+       ======================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-5 pt-3 sm:pt-4 pointer-events-none">
+    <nav
+      id="main-navbar"
+      aria-label="Primary Navigation"
+      class="liquid-glass-bar pointer-events-auto max-w-[1360px] mx-auto rounded-full px-4 sm:px-6 h-16 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-4"
+    >
+      <!-- Brand Wordmark (Left) -->
+      <a href="#hero" class="flex items-center gap-2.5 group shrink-0 justify-self-start">
+        <span class="w-8 h-8 rounded-full bg-apricot/15 flex items-center justify-center text-apricot transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="6" />
+          </svg>
+        </span>
+        <span class="font-display text-2xl font-medium tracking-tight text-olive leading-none">
+          Soléa
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links (True Center) -->
+      <ul class="hidden md:flex items-center justify-center gap-7 text-sm font-medium text-olive/80 justify-self-center">
+        <li><a href="#featured" class="hover:text-apricot transition-colors">Featured</a></li>
+        <li><a href="#story" class="hover:text-apricot transition-colors">Story</a></li>
+        <li><a href="#craft" class="hover:text-apricot transition-colors">Craft</a></li>
+        <li><a href="#menu" class="hover:text-apricot transition-colors">Daily Bake</a></li>
+        <li><a href="#contact" class="hover:text-apricot transition-colors">Contact</a></li>
+      </ul>
+
+      <!-- Right Action Group: Desktop WhatsApp CTA + Mobile Animated Toggle -->
+      <div class="flex items-center gap-2 justify-self-end">
+        <a
+          href="https://wa.me/910000000000?text=Hello%20Sol%C3%A9a!%20I%27d%20like%20to%20place%20an%20order%20for%20today."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden md:inline-flex btn-primary items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
+        >
+          <span>Order Now</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7" />
+            <path d="M8 7H17V16" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle (44x44px Apple HIG Touch Target with Animated 2-Line → X Icon) -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden w-11 h-11 rounded-full flex items-center justify-center text-olive hover:bg-olive/5 transition-colors cursor-pointer"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Open navigation menu"
+        >
+          <span class="hamburger-icon" aria-hidden="true">
+            <span class="hamburger-line hamburger-line--top"></span>
+            <span class="hamburger-line hamburger-line--bottom"></span>
+          </span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Liquid Glass Sheet Navigation (Smooth Entrance & Exit) -->
+    <div
+      id="mobile-drawer"
+      class="mobile-drawer md:hidden max-w-[1360px] mx-auto mt-3 liquid-glass-sheet squircle-md p-5"
+      role="dialog"
+      aria-label="Mobile Navigation"
+      aria-hidden="true"
+    >
+      <ul class="flex flex-col gap-1 text-lg font-display font-medium text-olive">
+        <li><a href="#featured" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-seashell/50 transition-colors">Featured Pastries</a></li>
+        <li><a href="#story" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-seashell/50 transition-colors">Our Story</a></li>
+        <li><a href="#craft" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-seashell/50 transition-colors">The Craft</a></li>
+        <li><a href="#menu" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-seashell/50 transition-colors">Daily Bake Menu</a></li>
+        <li><a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-2xl hover:bg-seashell/50 transition-colors">Visit &amp; Contact</a></li>
+      </ul>
+      <div class="mt-4 pt-4 border-t border-olive/10">
+        <a
+          href="#contact"
+          class="mobile-nav-link btn-primary w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-base font-semibold cursor-pointer"
+        >
+          <span>Order on WhatsApp</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7" />
+            <path d="M8 7H17V16" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ======================================================================
+         B. HERO / LANDING SECTION (Golden Ratio 1.618fr : 1fr Composition)
+         Taller, engaging mobile viewport composition + subtle staggered motion.
+         ====================================================================== -->
+    <section
+      id="hero"
+      class="min-h-[100svh] lg:min-h-[92svh] pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 flex items-center"
+    >
+      <div class="container-solea">
+        <div class="golden-split gap-10 lg:gap-[var(--space-7)]">
+          <!-- Left Column (61.8%): Editorial Display Typography & Primary Actions -->
+          <div class="flex flex-col justify-between gap-7 sm:gap-8 lg:pr-6">
+            <div>
+              <h1
+                class="hero-enter hero-enter-1 font-display font-medium text-olive tracking-[-0.032em] leading-[0.95]"
+                style="font-size: var(--text-hero);"
+              >
+                Baked slow.<br />
+                <span class="italic font-normal text-apricot">Broken warm.</span>
+              </h1>
+
+              <p
+                class="hero-enter hero-enter-2 mt-5 sm:mt-7 max-w-[50ch] text-olive/80 leading-[1.6]"
+                style="font-size: var(--text-body-lg);"
+              >
+                Stone-milled sourdough, laminated cultured-butter viennoiserie, and caramelized orchard fruit pastries—shaped by hand and pulled from the hearth each morning.
+              </p>
+
+              <!-- Primary & Secondary CTAs -->
+              <div class="hero-enter hero-enter-3 mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                <a
+                  href="#contact"
+                  class="btn-primary inline-flex items-center justify-center gap-2.5 px-7 py-4 min-h-[52px] rounded-full text-[0.98rem] font-semibold cursor-pointer"
+                >
+                  <span>Order on WhatsApp</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7" />
+                    <path d="M8 7H17V16" />
+                  </svg>
+                </a>
+
+                <a
+                  href="#featured"
+                  class="btn-secondary inline-flex items-center justify-center gap-2 px-7 py-4 min-h-[52px] rounded-full text-[0.98rem] font-semibold cursor-pointer"
+                >
+                  <span>Explore Menu</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Functional Live Bake Status Strip (Pistachio Green Accent) -->
+            <div class="hero-enter hero-enter-4 pt-5 border-t border-olive/10 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-sm text-olive/75">
+              <div class="flex items-center gap-2.5">
+                <span class="relative w-2.5 h-2.5 rounded-full bg-pistachio live-dot" aria-hidden="true"></span>
+                <span class="font-medium text-olive">First batch out at <span class="tabular-nums">07:30</span></span>
+              </div>
+              <div class="tabular-nums">48-hour wild levain</div>
+              <div>100% cultured butter</div>
+            </div>
+          </div>
+
+          <!-- Right Column (38.2%): Art-Directed Hero Visual Placeholder -->
+          <div class="hero-enter hero-enter-visual relative mt-2 lg:mt-0">
+            <!-- Outer Concentric Squircle Frame (R_outer = 32px, padding = 12px, R_inner = 20px) -->
+            <div class="squircle-lg bg-seashell/65 p-3 shadow-[0_32px_70px_-28px_rgba(23,39,19,0.22)]">
+              <div
+                class="photo-placeholder aspect-[4/5] w-full flex flex-col items-center justify-center p-8 text-center"
+                style="border-radius: 20px;"
+                data-asset-slot="hero-primary"
+                role="img"
+                aria-label="Placeholder for Hero Signature Apricot Brioche Feuilletée Photography"
+              >
+                <!-- Warm Apricot Sun Backdrop inside placeholder -->
+                <div
+                  class="absolute inset-0 pointer-events-none"
+                  style="background: radial-gradient(circle at 50% 42%, rgba(255, 115, 64, 0.24) 0%, rgba(255, 207, 196, 0.32) 48%, rgba(246, 237, 226, 0.9) 100%);"
+                ></div>
+
+                <!-- Minimalist Editorial Pastry Silhouette SVG -->
+                <div class="relative z-10 flex flex-col items-center gap-5">
+                  <svg width="132" height="132" viewBox="0 0 140 140" fill="none" aria-hidden="true" class="text-olive/80">
+                    <circle cx="70" cy="70" r="56" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.45" />
+                    <path d="M26 84C26 56 45 36 70 36C95 36 114 56 114 84C114 96 104 104 92 104H48C36 104 26 96 26 84Z" fill="#FF7340" fill-opacity="0.16" stroke="currentColor" stroke-width="2" />
+                    <path d="M44 104C44 74 55 46 70 36C85 46 96 74 96 104" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M58 104C58 80 63 58 70 46C77 58 82 80 82 104" stroke="currentColor" stroke-width="1.5" opacity="0.7" />
+                    <circle cx="70" cy="24" r="4" fill="#FF7340" />
+                  </svg>
+                  <div class="space-y-1">
+                    <p class="font-display italic text-xl text-olive">Signature Apricot Brioche</p>
+                    <p class="text-xs text-olive/60">Replace with overhead golden-hour pastry photography</p>
+                  </div>
+                </div>
+
+                <span class="placeholder-tag">HERO-01 · 4:5 · 1600×2000px</span>
+              </div>
+            </div>
+
+            <!-- Subtle Floating Note Card (Visible on Mobile & Desktop with Gentle Float) -->
+            <div class="hero-float flex items-center gap-3 absolute -bottom-4 left-4 sm:-bottom-5 sm:-left-6 bg-flour squircle-sm px-4 py-3 border border-olive/10 shadow-[0_14px_30px_-10px_rgba(23,39,19,0.16)]">
+              <span class="w-9 h-9 rounded-full bg-pistachio/15 text-pistachio-deep flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                </svg>
+              </span>
+              <div class="leading-tight">
+                <p class="text-xs font-semibold text-olive">Small-Batch Morning Drop</p>
+                <p class="text-xs text-olive/65 tabular-nums">Limited to 140 pastries daily</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         C. FEATURED MENU CAROUSEL (3 Visible Items · Center Focus Scaling)
+         ====================================================================== -->
+    <section id="featured" class="py-16 sm:py-22 lg:py-24 relative">
+      <div class="container-solea">
+        <!-- Centered Section Header -->
+        <div class="max-w-[580px] mx-auto text-center mb-8 sm:mb-10 reveal">
+          <h2
+            class="font-display font-medium text-olive tracking-[-0.025em] leading-[1.06]"
+            style="font-size: var(--text-h1);"
+          >
+            From this morning’s oven.
+          </h2>
+          <p class="mt-3 text-olive/75 text-sm sm:text-base lg:text-lg">
+            Six signature bakes, rotating with the orchard calendar. Tap the center pastry for tasting notes or instant ordering.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3-Item Center-Scaling Stage -->
+      <div
+        id="carousel-stage"
+        class="carousel-stage"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Featured bakery products"
+        tabindex="0"
+      >
+        <!-- Cards injected & managed smoothly by JS -->
+      </div>
+
+      <!-- Unified Centered Carousel Controls (Prev · Dots · Counter · Next) -->
+      <div class="container-solea mt-10 sm:mt-12 lg:mt-14 flex items-center justify-center gap-4 sm:gap-5">
+        <button
+          id="carousel-prev"
+          type="button"
+          class="liquid-glass-control w-11 h-11 rounded-full flex items-center justify-center text-olive hover:bg-seashell/70 active:scale-95 transition-all cursor-pointer"
+          aria-label="Previous featured pastry"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18L9 12L15 6" />
+          </svg>
+        </button>
+
+        <div class="flex flex-col items-center gap-2">
+          <div id="carousel-dots" class="flex items-center justify-center gap-2" role="tablist" aria-label="Select featured pastry">
+            <!-- Generated by JS -->
+          </div>
+          <span id="carousel-counter" class="text-xs font-medium text-olive/60 tabular-nums" aria-live="polite">
+            01 / 06
+          </span>
+        </div>
+
+        <button
+          id="carousel-next"
+          type="button"
+          class="liquid-glass-control w-11 h-11 rounded-full flex items-center justify-center text-olive hover:bg-seashell/70 active:scale-95 transition-all cursor-pointer"
+          aria-label="Next featured pastry"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18L15 12L9 6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         D1. OUR STORY — Centered Heading + Asymmetric 61.8% / 38.2% Split
+         ====================================================================== -->
+    <section id="story" class="py-16 sm:py-22 lg:py-28 cv-auto">
+      <div class="container-solea">
+        <div class="max-w-[640px] mx-auto text-center mb-10 sm:mb-14 reveal">
+          <h2
+            class="font-display font-medium text-olive tracking-[-0.025em] leading-[1.08]"
+            style="font-size: var(--text-h1);"
+          >
+            Patience is our loudest ingredient.
+          </h2>
+        </div>
+
+        <div class="golden-split gap-8 lg:gap-[var(--space-7)]">
+          <!-- Left (61.8%): Wide 16:10 Editorial Studio Image Placeholder -->
+          <div class="reveal">
+            <div class="squircle-lg bg-flour-warm p-3 border border-olive/8">
+              <div
+                class="photo-placeholder aspect-[16/10] w-full flex flex-col items-center justify-center p-6 sm:p-8 text-center"
+                style="border-radius: 20px;"
+                data-asset-slot="story-atelier"
+                role="img"
+                aria-label="Placeholder for Bakery Atelier and Baker Shaping Sourdough Photography"
+              >
+                <div
+                  class="absolute inset-0 pointer-events-none"
+                  style="background: linear-gradient(135deg, rgba(255, 207, 196, 0.32) 0%, rgba(255, 251, 245, 0.6) 55%, rgba(86, 170, 105, 0.14) 100%);"
+                ></div>
+                <div class="relative z-10 flex flex-col items-center gap-3">
+                  <svg width="104" height="78" viewBox="0 0 120 90" fill="none" aria-hidden="true" class="text-olive/75">
+                    <ellipse cx="60" cy="60" rx="46" ry="20" fill="#FFCFC4" fill-opacity="0.45" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M22 58C26 36 42 26 60 26C78 26 94 36 98 58" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M44 34L54 46M62 30L72 44M78 36L86 48" stroke="#FF7340" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <p class="font-display italic text-xl text-olive">The Morning Bench</p>
+                  <p class="text-xs text-olive/60 max-w-[30ch]">Replace with warm candid photography of dough lamination or stone-deck hearth</p>
+                </div>
+                <span class="placeholder-tag">STORY-01 · 16:10 · 1920×1200px</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right (38.2%): Editorial Narrative -->
+          <div class="reveal reveal-delay-1 flex flex-col gap-5 sm:gap-6">
+            <p class="text-olive/80 leading-[1.65]" style="font-size: var(--text-body);">
+              Soléa began with a single terracotta crock of wild starter and an obsession with the crackle of a caramelized crust. We mill heirloom grains in-house, fold cultured butter at cellar temperatures, and let every dough rest for two full days before it ever meets stone.
+            </p>
+
+            <blockquote class="pl-5 border-l-2 border-apricot">
+              <p class="font-display italic text-xl sm:text-2xl text-olive leading-snug">
+                “Good pastry shouldn’t feel precious. It should leave flakes on your coat and warmth in your palms.”
+              </p>
+              <footer class="mt-2 text-sm font-medium text-olive/65">
+                — Maya Sen, Head Baker &amp; Founder
+              </footer>
+            </blockquote>
+
+            <div class="grid grid-cols-2 gap-5 pt-4 border-t border-olive/10">
+              <div>
+                <p class="font-display text-3xl font-medium text-apricot tabular-nums">48h</p>
+                <p class="text-sm text-olive/70 mt-0.5">Cold fermentation window</p>
+              </div>
+              <div>
+                <p class="font-display text-3xl font-medium text-pistachio-deep tabular-nums">27</p>
+                <p class="text-sm text-olive/70 mt-0.5">Butter-laminated layers</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         D2. WHAT MAKES US SPECIAL — Interactive Dark Slate Olive Editorial Band
+         ====================================================================== -->
+    <section id="craft" class="py-14 sm:py-20 lg:py-24 bg-olive text-flour cv-auto">
+      <div class="container-solea">
+        <div class="max-w-[580px] mx-auto text-center mb-8 sm:mb-11 reveal">
+          <h2
+            class="font-display font-medium text-flour tracking-[-0.025em] leading-[1.06]"
+            style="font-size: var(--text-h1);"
+          >
+            Four rituals behind every crumb.
+          </h2>
+          <p class="mt-2.5 text-flour/75 text-sm sm:text-base">
+            Select a stage to explore how raw produce and living grain become our morning counter.
+          </p>
+        </div>
+
+        <div class="golden-split golden-split-reverse items-stretch gap-5 lg:gap-8">
+          <!-- Left (38.2%): Concise Interactive Craft Pillars -->
+          <div class="flex flex-col justify-center gap-2 reveal" role="tablist" aria-label="Bakery craft pillars">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-craft-index="0"
+              class="craft-tab text-left squircle-md px-4 py-3.5 sm:px-5 sm:py-4 transition-all duration-300 border border-flour/15 bg-olive-soft cursor-pointer"
+            >
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-display text-base sm:text-lg font-medium text-flour">01. Stone-Milled Grain</h3>
+                <span class="text-xs font-semibold text-pistachio tabular-nums shrink-0">04:00 AM</span>
+              </div>
+              <p class="mt-1 text-xs sm:text-sm text-flour/72 leading-relaxed">
+                Freshly milled Emmer and Red Fife for a naturally sweet, rich aroma.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-craft-index="1"
+              class="craft-tab text-left squircle-md px-4 py-3.5 sm:px-5 sm:py-4 transition-all duration-300 border border-transparent hover:border-flour/15 hover:bg-flour/[0.04] cursor-pointer"
+            >
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-display text-base sm:text-lg font-medium text-flour/85">02. Cultured Lamination</h3>
+                <span class="text-xs font-semibold text-seashell tabular-nums shrink-0">14°C Room</span>
+              </div>
+              <p class="mt-1 text-xs sm:text-sm text-flour/68 leading-relaxed">
+                84% cultured butter, hand-folded into 27 delicate layers.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-craft-index="2"
+              class="craft-tab text-left squircle-md px-4 py-3.5 sm:px-5 sm:py-4 transition-all duration-300 border border-transparent hover:border-flour/15 hover:bg-flour/[0.04] cursor-pointer"
+            >
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-display text-base sm:text-lg font-medium text-flour/85">03. Orchard Glazes</h3>
+                <span class="text-xs font-semibold text-apricot tabular-nums shrink-0">Seasonal</span>
+              </div>
+              <p class="mt-1 text-xs sm:text-sm text-flour/68 leading-relaxed">
+                Seasonal fruit compotes, Sicilian pistachio praline, and fresh yuzu curd.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-craft-index="3"
+              class="craft-tab text-left squircle-md px-4 py-3.5 sm:px-5 sm:py-4 transition-all duration-300 border border-transparent hover:border-flour/15 hover:bg-flour/[0.04] cursor-pointer"
+            >
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-display text-base sm:text-lg font-medium text-flour/85">04. Steam-Hearth Bake</h3>
+                <span class="text-xs font-semibold text-pistachio tabular-nums shrink-0">235°C Deck</span>
+              </div>
+              <p class="mt-1 text-xs sm:text-sm text-flour/68 leading-relaxed">
+                Stone-baked with a burst of steam for crisp crusts and tender centres.
+              </p>
+            </button>
+          </div>
+
+          <!-- Right (61.8%): Dynamic Craft Visual Showcase Placeholder -->
+          <div class="reveal reveal-delay-1 flex">
+            <div class="w-full squircle-lg bg-olive-soft border border-flour/12 p-3 flex flex-col">
+              <div
+                id="craft-visual-frame"
+                class="photo-placeholder flex-1 min-h-[250px] sm:min-h-[340px] flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300"
+                style="border-radius: 20px; background-color: #21341C;"
+                data-asset-slot="craft-01"
+              >
+                <div
+                  id="craft-gradient"
+                  class="absolute inset-0 pointer-events-none transition-all duration-500"
+                  style="background: radial-gradient(circle at 50% 45%, rgba(255, 115, 64, 0.24) 0%, rgba(23, 39, 19, 0.2) 70%);"
+                ></div>
+
+                <div class="relative z-10 max-w-[34ch] space-y-3">
+                  <div class="w-12 h-12 mx-auto rounded-full bg-flour/10 border border-flour/15 flex items-center justify-center text-seashell">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22V8" />
+                      <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
+                      <path d="M12 8a4 4 0 0 0 4-4 4 4 0 0 0-4 4Z" />
+                      <path d="M12 8a4 4 0 0 1-4-4 4 4 0 0 1 4 4Z" />
+                    </svg>
+                  </div>
+                  <h3 id="craft-visual-title" class="font-display italic text-xl sm:text-2xl text-flour">
+                    Freshly Milled Heirloom Grain
+                  </h3>
+                  <p id="craft-visual-caption" class="text-xs sm:text-sm text-flour/75 leading-relaxed">
+                    Warm stone-milled flour dusting a maple worktable in early morning side light.
+                  </p>
+                </div>
+
+                <span id="craft-visual-tag" class="placeholder-tag">CRAFT-01 · 16:10 · 1600×1000px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         D3. DAILY BAKE MENU & BESTSELLERS (2-Col Mobile Grid · Pistachio Pills)
+         ====================================================================== -->
+    <section id="menu" class="py-14 sm:py-22 lg:py-28 cv-auto">
+      <div class="container-solea">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5 sm:gap-6 mb-8 sm:mb-12 reveal">
+          <div>
+            <h2
+              class="font-display font-medium text-olive tracking-[-0.025em] leading-[1.06]"
+              style="font-size: var(--text-h1);"
+            >
+              Daily bake counter.
+            </h2>
+            <p class="mt-2.5 text-olive/75 text-sm sm:text-base lg:text-lg max-w-[44ch]">
+              Baked in small waves until sold out. Tap any item to view allergens or reserve via WhatsApp.
+            </p>
+          </div>
+
+          <!-- Category Filter Pills (Balanced single-row scroll on mobile, vertically centered on desktop) -->
+          <div
+            id="menu-filters"
+            class="flex items-center gap-2 overflow-x-auto py-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0"
+            role="tablist"
+            aria-label="Filter menu by category"
+          >
+            <button type="button" role="tab" aria-selected="true" data-filter="all" class="menu-filter-btn shrink-0 whitespace-nowrap px-4 py-2.5 min-h-[42px] rounded-full text-xs sm:text-sm font-semibold bg-pistachio text-flour transition-all cursor-pointer">
+              All Bakes
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="viennoiserie" class="menu-filter-btn shrink-0 whitespace-nowrap px-4 py-2.5 min-h-[42px] rounded-full text-xs sm:text-sm font-semibold bg-flour-warm text-olive hover:bg-seashell/65 transition-all cursor-pointer">
+              Viennoiserie
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="sourdough" class="menu-filter-btn shrink-0 whitespace-nowrap px-4 py-2.5 min-h-[42px] rounded-full text-xs sm:text-sm font-semibold bg-flour-warm text-olive hover:bg-seashell/65 transition-all cursor-pointer">
+              Sourdough
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="patisserie" class="menu-filter-btn shrink-0 whitespace-nowrap px-4 py-2.5 min-h-[42px] rounded-full text-xs sm:text-sm font-semibold bg-flour-warm text-olive hover:bg-seashell/65 transition-all cursor-pointer">
+              Patisserie
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="seasonal" class="menu-filter-btn shrink-0 whitespace-nowrap px-4 py-2.5 min-h-[42px] rounded-full text-xs sm:text-sm font-semibold bg-flour-warm text-olive hover:bg-seashell/65 transition-all cursor-pointer">
+              Seasonal
+            </button>
+          </div>
+        </div>
+
+        <!-- Menu Grid (2 Columns on Mobile → 4 Columns on Desktop) -->
+        <div id="menu-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         D4. CUSTOMER TESTIMONIALS — Warm Seashell Pink Editorial Band
+         ====================================================================== -->
+    <section id="voices" class="py-16 sm:py-22 bg-seashell/45 cv-auto">
+      <div class="container-solea">
+        <div class="max-w-[540px] mx-auto text-center mb-9 sm:mb-12 reveal">
+          <h2
+            class="font-display font-medium text-olive tracking-[-0.025em] leading-[1.08]"
+            style="font-size: var(--text-h2);"
+          >
+            Notes from the morning queue.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <article class="reveal bg-flour squircle-md p-6 sm:p-7 border border-olive/8 flex flex-col justify-between gap-5">
+            <p class="font-display text-lg sm:text-xl leading-snug text-olive">
+              “The Apricot Brioche is the single best thing to happen to Sunday mornings. Still warm, papery crust, bright tart glaze.”
+            </p>
+            <div class="flex items-center justify-between pt-3.5 border-t border-olive/10 text-sm">
+              <span class="font-semibold text-olive">Ananya Rao</span>
+              <span class="text-olive/60">Indiranagar</span>
+            </div>
+          </article>
+
+          <article class="reveal reveal-delay-1 bg-flour squircle-md p-6 sm:p-7 border border-olive/8 flex flex-col justify-between gap-5">
+            <p class="font-display text-lg sm:text-xl leading-snug text-olive">
+              “We ordered two tasting boxes via WhatsApp for our studio launch—every pistachio croissant vanished in ten minutes flat.”
+            </p>
+            <div class="flex items-center justify-between pt-3.5 border-t border-olive/10 text-sm">
+              <span class="font-semibold text-olive">Rohan Kulkarni</span>
+              <span class="text-olive/60">Creative Director</span>
+            </div>
+          </article>
+
+          <article class="reveal reveal-delay-2 bg-flour squircle-md p-6 sm:p-7 border border-olive/8 flex flex-col justify-between gap-5">
+            <p class="font-display text-lg sm:text-xl leading-snug text-olive">
+              “Their country sourdough actually tastes like toasted grain and honey, not just sourness. Worth setting an alarm for.”
+            </p>
+            <div class="flex items-center justify-between pt-3.5 border-t border-olive/10 text-sm">
+              <span class="font-semibold text-olive">Clara Fernandes</span>
+              <span class="text-olive/60">Regular since 2024</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         E. CONTACT SECTION — WhatsApp Primary CTA + Storefront Placeholder
+         ====================================================================== -->
+    <section id="contact" class="py-16 sm:py-22 lg:py-28 cv-auto">
+      <div class="container-solea">
+        <div class="golden-split items-stretch gap-6 lg:gap-[var(--space-6)]">
+          <!-- Left (61.8%): WhatsApp Direct Order Builder + Secondary Contact -->
+          <div class="reveal bg-flour-warm/75 squircle-lg p-6 sm:p-9 lg:p-11 border border-olive/10 flex flex-col justify-between gap-7">
+            <div>
+              <h2
+                class="font-display font-medium text-olive tracking-[-0.025em] leading-[1.06]"
+                style="font-size: var(--text-h1);"
+              >
+                Reserve while it’s still warm.
+              </h2>
+              <p class="mt-3 text-olive/78 text-sm sm:text-base lg:text-lg max-w-[50ch]">
+                Message us directly on WhatsApp for same-morning counter pickup, celebration cakes, or curated pastry boxes.
+              </p>
+
+              <!-- Quick-Select Order Intent Pills -->
+              <div class="mt-6">
+                <p class="text-sm font-semibold text-olive mb-2.5">Choose a quick message starter:</p>
+                <div id="wa-presets" class="flex flex-wrap gap-2">
+                  <button type="button" data-msg="Hello Soléa! I'd like to reserve a Morning Pastry Box (6 pieces) for pickup today." class="wa-preset-btn is-selected px-4 py-2 min-h-[42px] rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+                    Morning Box (6)
+                  </button>
+                  <button type="button" data-msg="Hello Soléa! Could you set aside a Country Sourdough boule and two Pistachio Croissants?" class="wa-preset-btn px-4 py-2 min-h-[42px] rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+                    Sourdough + Croissants
+                  </button>
+                  <button type="button" data-msg="Hello Soléa! I'd love to inquire about a custom celebration cake for this weekend." class="wa-preset-btn px-4 py-2 min-h-[42px] rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+                    Custom Cake Inquiry
+                  </button>
+                </div>
+              </div>
+
+              <!-- Primary WhatsApp CTA -->
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  id="whatsapp-primary-cta"
+                  href="https://wa.me/910000000000?text=Hello%20Sol%C3%A9a!%20I%27d%20like%20to%20reserve%20a%20Morning%20Pastry%20Box%20(6%20pieces)%20for%20pickup%20today."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 min-h-[52px] rounded-full text-sm sm:text-base font-semibold cursor-pointer"
+                >
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  </svg>
+                  <span>Message on WhatsApp</span>
+                </a>
+
+                <a
+                  href="tel:+910000000000"
+                  class="btn-secondary inline-flex items-center gap-2 px-6 py-3.5 min-h-[52px] rounded-full text-sm font-semibold cursor-pointer"
+                >
+                  <span>Call Bakery</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Secondary Contact Details Grid -->
+            <div class="pt-6 border-t border-olive/10 grid grid-cols-1 sm:grid-cols-3 gap-5 text-sm">
+              <div>
+                <p class="font-semibold text-olive">Bakery Counter</p>
+                <p class="mt-1 text-olive/72 leading-relaxed">
+                  14 Sunlit Lane, 12th Main<br />
+                  Indiranagar, Bengaluru 560038
+                </p>
+                <button
+                  id="copy-address-btn"
+                  type="button"
+                  class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-apricot hover:text-apricot-deep cursor-pointer"
+                >
+                  <span>Copy address</span>
+                </button>
+              </div>
+
+              <div>
+                <p class="font-semibold text-olive">Oven Hours</p>
+                <p class="mt-1 text-olive/72 leading-relaxed tabular-nums">
+                  Tue – Fri: 07:30 – 19:00<br />
+                  Sat – Sun: 07:30 – 20:00<br />
+                  Mon: Resting the levain
+                </p>
+              </div>
+
+              <div>
+                <p class="font-semibold text-olive">Direct Desk</p>
+                <p class="mt-1 text-olive/72 leading-relaxed">
+                  <a href="mailto:hello@soleabakehouse.example" class="hover:text-apricot transition-colors">
+                    hello@soleabakehouse.example
+                  </a><br />
+                  <a href="tel:+910000000000" class="tabular-nums hover:text-apricot transition-colors">
+                    +91 00000 00000
+                  </a><br />
+                  <a href="#contact" class="hover:text-apricot transition-colors">@soleabakehouse</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right (38.2%): Storefront / Map Placeholder -->
+          <div class="reveal reveal-delay-1 flex">
+            <div class="w-full squircle-lg bg-seashell/50 p-3 flex flex-col">
+              <div
+                class="photo-placeholder flex-1 min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center p-6 sm:p-8 text-center"
+                style="border-radius: 20px;"
+                data-asset-slot="storefront-exterior"
+                role="img"
+                aria-label="Placeholder for Soléa Bakehouse Storefront or Map Preview"
+              >
+                <div
+                  class="absolute inset-0 pointer-events-none"
+                  style="background: radial-gradient(circle at 50% 45%, rgba(86, 170, 105, 0.16) 0%, rgba(255, 251, 245, 0.85) 75%);"
+                ></div>
+                <div class="relative z-10 flex flex-col items-center gap-4">
+                  <span class="w-14 h-14 rounded-full bg-apricot/15 text-apricot flex items-center justify-center">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <p class="font-display italic text-2xl text-olive">Find the Warm Window</p>
+                  <p class="text-xs text-olive/65 max-w-[26ch]">
+                    Replace with sunlit storefront exterior photo or interactive map embed
+                  </p>
+                </div>
+                <span class="placeholder-tag">STORE-01 · 4:5 · 1200×1500px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       STREAMLINED DEEP SLATE OLIVE FOOTER
+       ======================================================================== -->
+  <footer class="bg-olive text-flour py-9 sm:py-11">
+    <div class="container-solea">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 border-b border-flour/12">
+        <div class="flex items-baseline gap-3">
+          <a href="#hero" class="font-display text-2xl sm:text-3xl font-medium tracking-tight text-flour leading-none">
+            Soléa
+          </a>
+          <span class="text-xs text-flour/60">Indiranagar · Baked fresh daily</span>
+        </div>
+
+        <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-flour/80">
+          <a href="#featured" class="hover:text-seashell transition-colors">Featured</a>
+          <a href="#story" class="hover:text-seashell transition-colors">Story</a>
+          <a href="#craft" class="hover:text-seashell transition-colors">Craft</a>
+          <a href="#menu" class="hover:text-seashell transition-colors">Daily Bake</a>
+          <a href="#contact" class="text-seashell hover:text-apricot transition-colors">WhatsApp Order</a>
+        </nav>
+      </div>
+
+      <div class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-flour/55">
+        <p>© <span id="footer-year" class="tabular-nums">2026</span> Soléa Bakehouse</p>
+        <p>hello@soleabakehouse.example · <span class="tabular-nums">+91 00000 00000</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       LIQUID GLASS QUICK-VIEW PRODUCT MODAL (Accessible Dialog)
+       ======================================================================== -->
+  <div
+    id="product-modal"
+    class="fixed inset-0 z-[70] hidden items-center justify-center p-4 sm:p-6 bg-olive/45 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="liquid-glass-sheet squircle-lg w-full max-w-[680px] p-5 sm:p-7 relative max-h-[90svh] overflow-y-auto">
+      <button
+        id="modal-close-btn"
+        type="button"
+        class="absolute top-4 right-4 w-11 h-11 rounded-full bg-olive/8 hover:bg-olive/15 flex items-center justify-center text-olive transition-colors cursor-pointer"
+        aria-label="Close pastry details"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 6L18 18" />
+          <path d="M18 6L6 18" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+        <div id="modal-visual" class="photo-placeholder aspect-[4/5] squircle-md flex flex-col items-center justify-center p-6 text-center">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="flex flex-col gap-4 pr-2">
+          <span id="modal-badge" class="self-start px-3 py-1 rounded-full text-xs font-semibold bg-pistachio/15 text-pistachio-deep">
+            Fresh Today
+          </span>
+          <h3 id="modal-title" class="font-display text-3xl font-medium text-olive leading-tight">
+            Pastry Title
+          </h3>
+          <p id="modal-price" class="font-display text-2xl text-apricot tabular-nums font-medium">
+            ₹320
+          </p>
+          <p id="modal-desc" class="text-sm text-olive/80 leading-relaxed">
+            Description goes here.
+          </p>
+          <div class="pt-3 border-t border-olive/10 text-xs text-olive/65 space-y-1">
+            <p><strong class="text-olive">Best enjoyed:</strong> <span id="modal-enjoy">Warm from the oven</span></p>
+            <p><strong class="text-olive">Allergens:</strong> <span id="modal-allergens">Wheat, Cultured Dairy</span></p>
+          </div>
+          <a
+            id="modal-wa-link"
+            href="#contact"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary mt-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold cursor-pointer"
+          >
+            <span>Reserve on WhatsApp</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7" />
+              <path d="M8 7H17V16" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-intrusive Toast Notification (Replaces alert() completely) -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] px-5 py-3 rounded-full bg-olive text-flour text-sm font-medium shadow-xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300"
+  >
+    Address copied to clipboard
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION SCRIPT — Carousel Engine, Craft Tabs, Menu Filter, Modals
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. BAKERY CATALOG, CRAFT STAGES & WHATSAPP HELPERS
+         ---------------------------------------------------------------------- */
+      const WHATSAPP_NUMBER = '910000000000';
+
+      function buildWhatsAppUrl(message) {
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      }
+
+      const PRODUCTS = [
+        {
+          id: 'apricot-brioche',
+          name: 'Apricot Brioche Feuilletée',
+          price: '₹340',
+          category: 'viennoiserie',
+          featured: true,
+          badge: 'Signature',
+          slot: 'PROD-01 · 4:5 · 1200×1500px',
+          accentBg:
+            'radial-gradient(circle at 50% 42%, rgba(255, 115, 64, 0.28) 0%, rgba(255, 207, 196, 0.35) 55%, rgba(246, 237, 226, 0.92) 100%)',
+          shortNote: 'Caramelized orchard apricot over 27-layer laminated honey brioche.',
+          description:
+            'Our sunlit signature: slow-fermented brioche dough laminated with 84% cultured butter, crowned with slow-roasted apricot halves, vanilla bean crème, and a crackly demerara rim.',
+          enjoy: 'Warm within 2 hours of the 07:30 oven pull, paired with black pour-over.',
+          allergens: 'Wheat, Cultured Dairy, Eggs',
+        },
+        {
+          id: 'pistachio-croissant',
+          name: 'Sicilian Pistachio Croissant',
+          price: '₹360',
+          category: 'viennoiserie',
+          featured: true,
+          badge: 'Bestseller',
+          slot: 'PROD-02 · 4:5 · 1200×1500px',
+          accentBg:
+            'radial-gradient(circle at 50% 42%, rgba(86, 170, 105, 0.24) 0%, rgba(255, 251, 245, 0.7) 58%, rgba(246, 237, 226, 0.94) 100%)',
+          shortNote: 'Twice-baked croissant filled with roasted green pistachio praline.',
+          description:
+            'Honeycomb-crumbed croissant piped generously with house-ground Sicilian pistachio frangipane and finished with crushed toasted nibs and flaky sea salt.',
+          enjoy: 'Room temperature for maximum pastry shatter.',
+          allergens: 'Wheat, Cultured Dairy, Tree Nuts (Pistachio), Eggs',
+        },
+        {
+          id: 'country-sourdough',
+          name: 'Heritage Country Boule',
+          price: '₹420',
+          category: 'sourdough',
+          featured: true,
+          badge: '48h Levain',
+          slot: 'PROD-03 · 4:5 · 1200×1500px',
+          accentBg:
+            'radial-gradient(circle at 50% 42%, rgba(23, 39, 19, 0.14) 0%, rgba(255, 207, 196, 0.26) 55%, rgba(246, 237, 226, 0.95) 100%)',
+          shortNote: 'Stone-milled Emmer & Red Fife loaf with a blistered mahogany crust.',
+          description:
+            'Naturally leavened for 48 hours using our wild terracotta starter. Deeply caramelized crust gives way to a custard-soft, open crumb with gentle toasted-grain sweetness.',
+          enjoy: 'Thick-sliced with salted cultured butter or dipped in green olive oil.',
+          allergens: 'Wheat (Heirloom Gluten)',
+        },
+        {
+          id: 'yuzu-tart',
+          name: 'Torched Yuzu & Meringue Tart',
+          price: '₹390',
+          category: 'patisserie',
+          featured: true,
+          badge: 'Fresh Today',
+          slot: 'PROD-04 · 4:5 · 1200×1500px',
+          accentBg:
+            'radial-gradient(circle at 50% 42%, rgba(255, 115, 64, 0.2) 0%, rgba(255, 251, 245, 0.8) 60%, rgba(255, 207, 196, 0.3) 100%)',
+          shortNote: 'Bright Japanese yuzu curd set in a crisp almond pâte sucrée shell.',
+          description:
+            'Silky, aromatic yuzu citrus curd balanced by a lightly torched cloud of honey meringue inside an ultra-thin roasted almond shortcrust.',
+          enjoy: 'Chilled straight from the patisserie case.',
+          allergens: 'Wheat, Dairy, Eggs, Tree Nuts (Almond)',
+        },
+        {
+          id: 'blood-orange-danish',
+          name: 'Blood Orange & Cardamom Crown',
+          price: '₹350',
+          category: 'seasonal',
+          featured: true,
+          badge: 'Seasonal',
+          slot: 'PROD-05 · 4:5 · 1200×1500px',
+          accentBg:
+            'radial-gradient(circle at 50% 42%, rgba(255, 115, 64, 0.3) 0%, rgba(255, 207, 196, 0.42) 52%, rgba(246, 237, 226, 0.92) 100%)',
+          shortNote: 'Candied citrus segments nestled in freshly mortared green cardamom cream.',
+          description:
+            'Flaky laminated crown scented with freshly cracked Malabar cardamom, baked with jewel-toned blood orange slices and brushed with blossom honey.',
+          enjoy: 'Best shared warm with an afternoon espresso.',
+          allergens: 'Wheat, Cultured Dairy, Eggs',
+        },
+        {
+          id: 'fig-almond-galette',
+          name: 'Roasted Fig & Honey Galette',
+          price: '₹370',
+          category: 'seasonal',
+          featured: true,
+          badge: 'Limited Batch',
+          slot: 'PROD-06 · 4:5 · 1200×1500px',
+          accentBg:
+            'radial-gradient(circle at 50% 42%, rgba(255, 207, 196, 0.5) 0%, rgba(86, 170, 105, 0.14) 55%, rgba(246, 237, 226, 0.95) 100%)',
+          shortNote: 'Rustic buckwheat-butter pastry folded over jammy black figs.',
+          description:
+            'Nutty stone-ground buckwheat crust folded by hand over ripe orchard figs, thyme-infused wildflower honey, and toasted almond cream.',
+          enjoy: 'Lightly warmed for 3 minutes or at room temperature.',
+          allergens: 'Wheat, Dairy, Tree Nuts (Almond), Eggs',
+        },
+        {
+          id: 'olive-rosemary-focaccia',
+          name: 'Sea Salt & Rosemary Focaccia',
+          price: '₹310',
+          category: 'sourdough',
+          featured: false,
+          badge: '11:00 Pull',
+          slot: 'PROD-07 · 4:5 · 1200×1500px',
+          accentBg:
+            'radial-gradient(circle at 50% 42%, rgba(86, 170, 105, 0.22) 0%, rgba(246, 237, 226, 0.92) 68%)',
+          shortNote: 'High-hydration sourdough slab dimpled with cold-pressed olive oil.',
+          description:
+            'Crisp, golden bottom crust and pillowy interior dimpled generously with first-press olive oil, garden rosemary needles, and flaky Maldon sea salt.',
+          enjoy: 'Torn by hand alongside soups, cheeses, or morning eggs.',
+          allergens: 'Wheat',
+        },
+        {
+          id: 'vanilla-bean-flan',
+          name: 'Caramelized Vanilla Flan',
+          price: '₹330',
+          category: 'patisserie',
+          featured: false,
+          badge: 'Patisserie',
+          slot: 'PROD-08 · 4:5 · 1200×1500px',
+          accentBg:
+            'radial-gradient(circle at 50% 42%, rgba(255, 115, 64, 0.18) 0%, rgba(255, 207, 196, 0.34) 58%, rgba(246, 237, 226, 0.94) 100%)',
+          shortNote: 'Blistered Madagascar vanilla custard in flaky inverted puff pastry.',
+          description:
+            'A Parisian classic refined: velvety custard infused with whole Madagascar vanilla pods, baked high for a delicate caramelized top inside crisp laminated pastry.',
+          enjoy: 'Cool and creamy—no reheating needed.',
+          allergens: 'Wheat, Dairy, Eggs',
+        },
+      ];
+
+      const FEATURED = PRODUCTS.filter((item) => item.featured);
+
+      const CRAFT_ITEMS = [
+        {
+          title: 'Freshly Milled Heirloom Grain',
+          caption:
+            'Close-up texture shot of warm stone-milled flour dusting a maple worktable in early morning side light.',
+          tag: 'CRAFT-01 · 16:10 · 1600×1000px',
+          gradient:
+            'radial-gradient(circle at 50% 45%, rgba(255, 115, 64, 0.24) 0%, rgba(23, 39, 19, 0.2) 70%)',
+        },
+        {
+          title: 'Twenty-Seven Cold Butter Folds',
+          caption:
+            'Cross-section of laminated dough sheets resting in our 14°C pastry room before hand-cutting.',
+          tag: 'CRAFT-02 · 16:10 · 1600×1000px',
+          gradient:
+            'radial-gradient(circle at 50% 45%, rgba(255, 207, 196, 0.26) 0%, rgba(23, 39, 19, 0.2) 70%)',
+        },
+        {
+          title: 'Copper-Pan Orchard Compotes',
+          caption:
+            'Simmering roasted apricots, green pistachio praline, and citrus zests prepared in small daily batches.',
+          tag: 'CRAFT-03 · 16:10 · 1600×1000px',
+          gradient:
+            'radial-gradient(circle at 50% 45%, rgba(255, 115, 64, 0.3) 0%, rgba(86, 170, 105, 0.14) 68%)',
+        },
+        {
+          title: 'Stone-Deck Steam Hearth',
+          caption:
+            'Golden loaves and viennoiserie emerging on wooden peels with crackling caramelized crusts.',
+          tag: 'CRAFT-04 · 16:10 · 1600×1000px',
+          gradient:
+            'radial-gradient(circle at 50% 45%, rgba(86, 170, 105, 0.26) 0%, rgba(23, 39, 19, 0.22) 70%)',
+        },
+      ];
+
+      function getPastrySvg(category) {
+        if (category === 'sourdough') {
+          return `
+            <svg width="78" height="78" viewBox="0 0 96 96" fill="none" aria-hidden="true" class="text-olive/80">
+              <ellipse cx="48" cy="60" rx="34" ry="18" fill="#FF7340" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" />
+              <path d="M16 58C20 36 32 26 48 26C64 26 76 36 80 58" stroke="currentColor" stroke-width="1.8" />
+              <path d="M36 36L44 46M48 32L56 44M60 37L67 47" stroke="#FF7340" stroke-width="2" stroke-linecap="round" />
+            </svg>`;
+        }
+        if (category === 'patisserie') {
+          return `
+            <svg width="78" height="78" viewBox="0 0 96 96" fill="none" aria-hidden="true" class="text-olive/80">
+              <path d="M22 52H74L68 70H28L22 52Z" fill="#FFCFC4" fill-opacity="0.45" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M26 52C26 38 36 28 48 28C60 28 70 38 70 52" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="48" cy="24" r="3.5" fill="#FF7340" />
+            </svg>`;
+        }
+        if (category === 'seasonal') {
+          return `
+            <svg width="78" height="78" viewBox="0 0 96 96" fill="none" aria-hidden="true" class="text-olive/80">
+              <circle cx="48" cy="50" r="28" fill="#FF7340" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="48" cy="50" r="14" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" />
+              <path d="M48 26V36M48 64V74M24 50H34M62 50H72" stroke="#56AA69" stroke-width="1.8" stroke-linecap="round" />
+            </svg>`;
+        }
+        // Default: Viennoiserie croissant/brioche silhouette
+        return `
+          <svg width="78" height="78" viewBox="0 0 96 96" fill="none" aria-hidden="true" class="text-olive/80">
+            <path d="M18 62C22 40 34 30 48 30C62 30 74 40 78 62C78 69 72 73 64 73H32C24 73 18 69 18 62Z" fill="#FF7340" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8" />
+            <path d="M33 73C33 52 40 36 48 30C56 36 63 52 63 73" stroke="currentColor" stroke-width="1.7" />
+            <path d="M42 73C42 57 45 44 48 37C51 44 54 57 54 73" stroke="currentColor" stroke-width="1.4" opacity="0.7" />
+          </svg>`;
+      }
+
+      /* ----------------------------------------------------------------------
+         2. NAVBAR SCROLL ELEVATION & SYNCHRONIZED MOBILE SHEET
+         ---------------------------------------------------------------------- */
+      const navbar = document.getElementById('main-navbar');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      let isMobileMenuOpen = false;
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+        },
+        { passive: true }
+      );
+
+      function setMobileMenu(open) {
+        isMobileMenuOpen = Boolean(open);
+        mobileDrawer.classList.toggle('is-open', isMobileMenuOpen);
+        mobileDrawer.setAttribute('aria-hidden', String(!isMobileMenuOpen));
+        mobileBtn.setAttribute('aria-expanded', String(isMobileMenuOpen));
+        mobileBtn.setAttribute('aria-label', isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu');
+      }
+
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileMenu(!isMobileMenuOpen);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // Close mobile menu when clicking outside, pressing Escape, or resizing to desktop
+      document.addEventListener('click', (e) => {
+        if (isMobileMenuOpen && !mobileDrawer.contains(e.target) && !navbar.contains(e.target)) {
+          setMobileMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isMobileMenuOpen) {
+          setMobileMenu(false);
+          mobileBtn.focus();
+        }
+      });
+
+      window.addEventListener(
+        'resize',
+        () => {
+          if (window.innerWidth >= 768 && isMobileMenuOpen) {
+            setMobileMenu(false);
+          }
+        },
+        { passive: true }
+      );
+
+      /* ----------------------------------------------------------------------
+         3. FEATURED MENU CAROUSEL (3 Visible · Center Prominent Scaling)
+         ---------------------------------------------------------------------- */
+      const stage = document.getElementById('carousel-stage');
+      const dotsWrap = document.getElementById('carousel-dots');
+      const counterEl = document.getElementById('carousel-counter');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+
+      let activeIndex = 0;
+      const total = FEATURED.length;
+      const cardEls = [];
+
+      function buildCarousel() {
+        FEATURED.forEach((item, index) => {
+          const card = document.createElement('article');
+          card.className = 'carousel-card';
+          card.setAttribute('data-index', String(index));
+          card.setAttribute('aria-label', `${item.name}, ${item.price}`);
+
+          card.innerHTML = `
+            <div class="carousel-surface bg-flour squircle-lg p-2.5 sm:p-3 border border-olive/10">
+              <div
+                class="photo-placeholder aspect-[4/5] w-full flex flex-col items-center justify-center p-4 sm:p-6 text-center"
+                style="border-radius: 20px;"
+                data-asset-slot="${item.id}"
+              >
+                <div class="absolute inset-0 pointer-events-none" style="background: ${item.accentBg};"></div>
+                <span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-flour/90 text-pistachio-deep border border-olive/8">
+                  ${item.badge}
+                </span>
+                <div class="relative z-10 flex flex-col items-center gap-2 sm:gap-3 scale-90 sm:scale-100">
+                  ${getPastrySvg(item.category)}
+                  <span class="text-[11px] sm:text-xs text-olive/60 font-medium">Product Photo Slot</span>
+                </div>
+                <span class="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 z-10 px-2.5 py-1 sm:px-3 sm:py-1 rounded-full font-display text-xs sm:text-sm font-semibold bg-flour/95 text-olive border border-olive/10 shadow-sm tabular-nums">
+                  ${item.price}
+                </span>
+                <span class="placeholder-tag">${item.slot}</span>
+              </div>
+
+              <div class="px-1.5 sm:px-2 pt-2.5 sm:pt-3 pb-0.5">
+                <h3 class="font-display text-base sm:text-xl font-medium text-olive leading-tight">
+                  ${item.name}
+                </h3>
+                <p class="center-only-meta mt-1 text-xs sm:text-sm text-olive/72 leading-snug line-clamp-2">
+                  ${item.shortNote}
+                </p>
+                <div class="center-only-meta mt-1.5 flex items-center justify-between text-[11px] sm:text-xs font-semibold text-olive">
+                  <span class="text-pistachio-deep">View tasting notes &amp; order</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+          card.addEventListener('click', () => {
+            if (index === activeIndex) {
+              openProductModal(item);
+            } else {
+              goToSlide(index);
+            }
+          });
+
+          stage.appendChild(card);
+          cardEls.push(card);
+
+          // Pagination dot
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', `Show ${item.name}`);
+          dot.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer';
+          dot.addEventListener('click', () => goToSlide(index));
+          dotsWrap.appendChild(dot);
+        });
+
+        updateCarouselSlots();
+      }
+
+      function getRelativeOffset(index, current, len) {
+        let diff = (index - current) % len;
+        if (diff > len / 2) diff -= len;
+        if (diff < -len / 2) diff += len;
+        return diff;
+      }
+
+      function updateCarouselSlots() {
+        cardEls.forEach((card, idx) => {
+          const offset = getRelativeOffset(idx, activeIndex, total);
+          let slot = 'hidden';
+          if (offset === 0) slot = 'center';
+          else if (offset === -1) slot = 'left';
+          else if (offset === 1) slot = 'right';
+          else if (offset === -2) slot = 'far-left';
+          else if (offset === 2) slot = 'far-right';
+
+          card.setAttribute('data-slot', slot);
+          card.setAttribute('aria-hidden', offset === 0 || Math.abs(offset) === 1 ? 'false' : 'true');
+        });
+
+        // Update counter
+        counterEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+
+        // Update dots
+        Array.from(dotsWrap.children).forEach((dot, idx) => {
+          const isActive = idx === activeIndex;
+          dot.setAttribute('aria-selected', String(isActive));
+          dot.style.width = isActive ? '28px' : '10px';
+          dot.style.backgroundColor = isActive ? '#FF7340' : 'rgba(23, 39, 19, 0.2)';
+        });
+      }
+
+      function goToSlide(nextIdx) {
+        activeIndex = (nextIdx + total) % total;
+        updateCarouselSlots();
+      }
+
+      prevBtn.addEventListener('click', () => goToSlide(activeIndex - 1));
+      nextBtn.addEventListener('click', () => goToSlide(activeIndex + 1));
+
+      // Keyboard navigation when carousel is focused
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToSlide(activeIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goToSlide(activeIndex + 1);
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openProductModal(FEATURED[activeIndex]);
+        }
+      });
+
+      // Touch & Pointer Swipe Support (Mobile + Trackpad Drag)
+      let startX = 0;
+      let isDragging = false;
+
+      stage.addEventListener(
+        'touchstart',
+        (e) => {
+          startX = e.touches[0].clientX;
+          isDragging = true;
+        },
+        { passive: true }
+      );
+
+      stage.addEventListener(
+        'touchend',
+        (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          const deltaX = e.changedTouches[0].clientX - startX;
+          if (Math.abs(deltaX) > 42) {
+            goToSlide(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
+          }
+        },
+        { passive: true }
+      );
+
+      // Horizontal mouse-wheel support on carousel stage
+      let wheelLock = false;
+      stage.addEventListener(
+        'wheel',
+        (e) => {
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 22) {
+            e.preventDefault();
+            if (wheelLock) return;
+            wheelLock = true;
+            goToSlide(e.deltaX > 0 ? activeIndex + 1 : activeIndex - 1);
+            setTimeout(() => {
+              wheelLock = false;
+            }, 420);
+          }
+        },
+        { passive: false }
+      );
+
+      buildCarousel();
+
+      /* ----------------------------------------------------------------------
+         4. INTERACTIVE CRAFT TABS (Dark Olive Section)
+         ---------------------------------------------------------------------- */
+      const craftTabs = document.querySelectorAll('.craft-tab');
+      const craftFrame = document.getElementById('craft-visual-frame');
+      const craftTitle = document.getElementById('craft-visual-title');
+      const craftCaption = document.getElementById('craft-visual-caption');
+      const craftTag = document.getElementById('craft-visual-tag');
+      const craftGradient = document.getElementById('craft-gradient');
+
+      craftTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.dataset.craftIndex);
+          const data = CRAFT_ITEMS[idx];
+          if (!data) return;
+
+          craftTabs.forEach((t) => {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', String(selected));
+            t.classList.toggle('bg-olive-soft', selected);
+            t.classList.toggle('border-flour/15', selected);
+            t.classList.toggle('border-transparent', !selected);
+          });
+
+          craftFrame.style.opacity = '0.45';
+          setTimeout(() => {
+            craftTitle.textContent = data.title;
+            craftCaption.textContent = data.caption;
+            craftTag.textContent = data.tag;
+            craftGradient.style.background = data.gradient;
+            craftFrame.style.opacity = '1';
+          }, 150);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. DAILY BAKE MENU FILTER GRID
+         ---------------------------------------------------------------------- */
+      const menuGrid = document.getElementById('menu-grid');
+      const filterBtns = document.querySelectorAll('.menu-filter-btn');
+
+      function renderMenu(category = 'all') {
+        const items = category === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === category);
+        menuGrid.innerHTML = '';
+
+        items.forEach((item) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className =
+            'group text-left bg-flour-warm/65 hover:bg-seashell/40 squircle-md p-2 sm:p-3 border border-olive/8 hover:border-olive/16 transition-all duration-300 flex flex-col cursor-pointer';
+
+          card.innerHTML = `
+            <div
+              class="photo-placeholder aspect-[4/5] w-full flex flex-col items-center justify-center p-3 sm:p-5 text-center transition-transform duration-500 group-hover:scale-[1.015]"
+              style="border-radius: 16px;"
+              data-asset-slot="menu-${item.id}"
+            >
+              <div class="absolute inset-0 pointer-events-none" style="background: ${item.accentBg};"></div>
+              <span class="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-flour/90 text-pistachio-deep">
+                ${item.badge}
+              </span>
+              <div class="relative z-10 scale-75 sm:scale-100">${getPastrySvg(item.category)}</div>
+              <span class="placeholder-tag">${item.slot}</span>
+            </div>
+            <div class="px-1 sm:px-2 pt-2.5 sm:pt-3.5 pb-1 flex-1 flex flex-col justify-between gap-1.5">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-0.5 sm:gap-2">
+                <h3 class="font-display text-sm sm:text-lg font-medium text-olive leading-snug group-hover:text-apricot-deep transition-colors">
+                  ${item.name}
+                </h3>
+                <span class="font-display text-sm sm:text-base font-medium text-apricot tabular-nums shrink-0">
+                  ${item.price}
+                </span>
+              </div>
+              <p class="text-[11px] sm:text-xs text-olive/70 leading-relaxed line-clamp-2">
+                ${item.shortNote}
+              </p>
+            </div>
+          `;
+
+          card.addEventListener('click', () => openProductModal(item));
+          menuGrid.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('bg-pistachio', active);
+            b.classList.toggle('text-flour', active);
+            b.classList.toggle('bg-flour-warm', !active);
+            b.classList.toggle('text-olive', !active);
+          });
+          renderMenu(filter);
+        });
+      });
+
+      renderMenu('all');
+
+      /* ----------------------------------------------------------------------
+         6. PRODUCT QUICK-VIEW MODAL (Accessible + Escape Key + Backdrop Close)
+         ---------------------------------------------------------------------- */
+      const modal = document.getElementById('product-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalVisual = document.getElementById('modal-visual');
+      const modalBadge = document.getElementById('modal-badge');
+      const modalTitle = document.getElementById('modal-title');
+      const modalPrice = document.getElementById('modal-price');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalEnjoy = document.getElementById('modal-enjoy');
+      const modalAllergens = document.getElementById('modal-allergens');
+      const modalWaLink = document.getElementById('modal-wa-link');
+      let lastFocusedEl = null;
+
+      function openProductModal(item) {
+        lastFocusedEl = document.activeElement;
+        modalVisual.innerHTML = `
+          <div class="absolute inset-0 pointer-events-none" style="background: ${item.accentBg};"></div>
+          <div class="relative z-10 flex flex-col items-center gap-3">
+            ${getPastrySvg(item.category)}
+            <span class="text-xs text-olive/65 font-medium">High-Res Photo Slot</span>
+          </div>
+          <span class="placeholder-tag">${item.slot}</span>
+        `;
+        modalBadge.textContent = item.badge;
+        modalTitle.textContent = item.name;
+        modalPrice.textContent = item.price;
+        modalDesc.textContent = item.description;
+        modalEnjoy.textContent = item.enjoy;
+        modalAllergens.textContent = item.allergens;
+        modalWaLink.href = buildWhatsAppUrl(
+          `Hello Soléa Bakehouse! I'd love to reserve the ${item.name} (${item.price}) for pickup today.`
+        );
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        modalCloseBtn.focus();
+      }
+
+      function closeProductModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      modalCloseBtn.addEventListener('click', closeProductModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeProductModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeProductModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         7. WHATSAPP QUICK-MESSAGE BUILDER & CLIPBOARD COPY (No alert())
+         ---------------------------------------------------------------------- */
+      const waPresetBtns = document.querySelectorAll('.wa-preset-btn');
+      const waPrimaryCta = document.getElementById('whatsapp-primary-cta');
+      const copyAddressBtn = document.getElementById('copy-address-btn');
+      const toastBanner = document.getElementById('toast-banner');
+
+      waPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          waPresetBtns.forEach((b) => {
+            b.classList.toggle('is-selected', b === btn);
+          });
+          waPrimaryCta.href = buildWhatsAppUrl(btn.dataset.msg);
+        });
+      });
+
+      function showToast(text) {
+        toastBanner.textContent = text;
+        toastBanner.classList.remove('opacity-0', 'translate-y-3');
+        toastBanner.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toastBanner.classList.add('opacity-0', 'translate-y-3');
+          toastBanner.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      copyAddressBtn.addEventListener('click', () => {
+        const address = 'Soléa Bakehouse, 14 Sunlit Lane, 12th Main, Indiranagar, Bengaluru 560038';
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = address;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast('Bakery address copied to clipboard');
+        } catch {
+          showToast('14 Sunlit Lane, Indiranagar, Bengaluru');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         8. SCROLL REVEAL OBSERVER (Hardware-Accelerated Entrances)
+         ---------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* Footer Year */
+      document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
