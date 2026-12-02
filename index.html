@@ -259,29 +259,29 @@
     }
 
     /* ==========================================================================
-       6. FEATURED MENU CAROUSEL — 3-Visible Center-Focus Scaling Engine
-       Smooth GPU-only transforms (translateX + scale + opacity)
+       6. FEATURED MENU CAROUSEL — Ultra-Light Zero-Reflow Center-Focus Engine
+       Pure transform + opacity transitions, fixed card height, no shadow repaints.
        ========================================================================== */
     .carousel-stage {
       position: relative;
       width: 100%;
-      height: 410px;
+      height: 415px;
       overflow-x: clip;
       overflow-y: visible;
       touch-action: pan-y;
       user-select: none;
-      contain: layout style;
+      contain: layout paint style;
     }
 
     @media (min-width: 640px) {
       .carousel-stage {
-        height: 495px;
+        height: 500px;
       }
     }
 
     @media (min-width: 1024px) {
       .carousel-stage {
-        height: 555px;
+        height: 560px;
       }
     }
 
@@ -290,13 +290,12 @@
       top: 50%;
       left: 50%;
       width: min(56vw, 232px);
-      will-change: transform, opacity;
+      contain: layout paint style;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transform-style: preserve-3d;
       transition:
-        transform 480ms var(--ease-spring),
-        opacity 420ms var(--ease-spring);
+        transform 340ms var(--ease-spring),
+        opacity 280ms ease-out;
       cursor: pointer;
     }
 
@@ -312,12 +311,20 @@
       }
     }
 
+    /* Only promote actively visible slots to compositor layers to save mobile RAM */
+    .carousel-card[data-slot="center"],
+    .carousel-card[data-slot="left"],
+    .carousel-card[data-slot="right"] {
+      will-change: transform, opacity;
+    }
+
     /* Slot states assigned dynamically via JS for circular 3-visible display */
     .carousel-card[data-slot="center"] {
       z-index: 30;
       opacity: 1;
       transform: translate3d(-50%, -50%, 0) scale(1);
       pointer-events: auto;
+      visibility: visible;
     }
 
     .carousel-card[data-slot="left"] {
@@ -325,6 +332,7 @@
       opacity: 0.72;
       transform: translate3d(calc(-50% - 104%), -50%, 0) scale(0.84);
       pointer-events: auto;
+      visibility: visible;
     }
 
     .carousel-card[data-slot="right"] {
@@ -332,27 +340,31 @@
       opacity: 0.72;
       transform: translate3d(calc(-50% + 104%), -50%, 0) scale(0.84);
       pointer-events: auto;
+      visibility: visible;
     }
 
     .carousel-card[data-slot="far-left"] {
       z-index: 10;
       opacity: 0;
-      transform: translate3d(calc(-50% - 185%), -50%, 0) scale(0.72);
+      transform: translate3d(calc(-50% - 185%), -50%, 0) scale(0.74);
       pointer-events: none;
+      visibility: visible;
     }
 
     .carousel-card[data-slot="far-right"] {
       z-index: 10;
       opacity: 0;
-      transform: translate3d(calc(-50% + 185%), -50%, 0) scale(0.72);
+      transform: translate3d(calc(-50% + 185%), -50%, 0) scale(0.74);
       pointer-events: none;
+      visibility: visible;
     }
 
     .carousel-card[data-slot="hidden"] {
       z-index: 5;
       opacity: 0;
-      transform: translate3d(-50%, -50%, 0) scale(0.68);
+      transform: translate3d(-50%, -50%, 0) scale(0.72);
       pointer-events: none;
+      visibility: hidden;
     }
 
     /* On mobile, show one complete center card with ~half of adjacent cards peeking on both sides */
@@ -373,30 +385,21 @@
       }
     }
 
-    .carousel-card[data-slot="center"] .carousel-surface {
-      box-shadow:
-        0 28px 60px -22px rgba(23, 39, 19, 0.22),
-        0 4px 14px -4px rgba(23, 39, 19, 0.08);
-      border-color: rgba(23, 39, 19, 0.14);
+    /* Static lightweight shadow — never repainted during slide transitions */
+    .carousel-surface {
+      box-shadow: 0 12px 24px -12px rgba(23, 39, 19, 0.16);
     }
 
-    .carousel-card[data-slot="left"] .carousel-surface,
-    .carousel-card[data-slot="right"] .carousel-surface {
-      box-shadow: 0 12px 28px -16px rgba(23, 39, 19, 0.14);
-    }
-
-    .carousel-card:not([data-slot="center"]) .center-only-meta {
+    /* Fixed-height metadata: opacity-only fade prevents layout reflow & image re-rasterization */
+    .carousel-card .center-only-meta {
       opacity: 0;
-      max-height: 0;
-      margin-top: 0;
-      overflow: hidden;
-      transition: opacity 220ms var(--ease-spring), max-height 260ms var(--ease-spring);
+      pointer-events: none;
+      transition: opacity 220ms ease-out;
     }
 
     .carousel-card[data-slot="center"] .center-only-meta {
       opacity: 1;
-      max-height: 68px;
-      transition: opacity 320ms var(--ease-spring) 60ms, max-height 320ms var(--ease-spring);
+      pointer-events: auto;
     }
 
     /* Contact Section Preset Pill States */
@@ -784,39 +787,24 @@
             </div>
           </div>
 
-          <!-- Right Column (38.2%): Art-Directed Hero Visual Placeholder -->
+          <!-- Right Column (38.2%): Art-Directed Hero Visual -->
           <div class="hero-enter hero-enter-visual relative mt-2 lg:mt-0">
-            <!-- Outer Concentric Squircle Frame (R_outer = 32px, padding = 12px, R_inner = 20px) -->
             <div class="squircle-lg bg-seashell/65 p-3 shadow-[0_32px_70px_-28px_rgba(23,39,19,0.22)]">
               <div
-                class="photo-placeholder aspect-[4/5] w-full flex flex-col items-center justify-center p-8 text-center"
+                class="aspect-[4/5] w-full relative overflow-hidden bg-flour-warm"
                 style="border-radius: 20px;"
                 data-asset-slot="hero-primary"
-                role="img"
-                aria-label="Placeholder for Hero Signature Apricot Brioche Feuilletée Photography"
               >
-                <!-- Warm Apricot Sun Backdrop inside placeholder -->
-                <div
-                  class="absolute inset-0 pointer-events-none"
-                  style="background: radial-gradient(circle at 50% 42%, rgba(255, 115, 64, 0.24) 0%, rgba(255, 207, 196, 0.32) 48%, rgba(246, 237, 226, 0.9) 100%);"
-                ></div>
-
-                <!-- Minimalist Editorial Pastry Silhouette SVG -->
-                <div class="relative z-10 flex flex-col items-center gap-5">
-                  <svg width="132" height="132" viewBox="0 0 140 140" fill="none" aria-hidden="true" class="text-olive/80">
-                    <circle cx="70" cy="70" r="56" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.45" />
-                    <path d="M26 84C26 56 45 36 70 36C95 36 114 56 114 84C114 96 104 104 92 104H48C36 104 26 96 26 84Z" fill="#FF7340" fill-opacity="0.16" stroke="currentColor" stroke-width="2" />
-                    <path d="M44 104C44 74 55 46 70 36C85 46 96 74 96 104" stroke="currentColor" stroke-width="1.8" />
-                    <path d="M58 104C58 80 63 58 70 46C77 58 82 80 82 104" stroke="currentColor" stroke-width="1.5" opacity="0.7" />
-                    <circle cx="70" cy="24" r="4" fill="#FF7340" />
-                  </svg>
-                  <div class="space-y-1">
-                    <p class="font-display italic text-xl text-olive">Signature Apricot Brioche</p>
-                    <p class="text-xs text-olive/60">Replace with overhead golden-hour pastry photography</p>
-                  </div>
+                <img
+                  src="asstes/hero.png"
+                  alt="Signature Apricot Brioche Feuilletée baked golden at Soléa Bakehouse"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-flour-warm">
+                  <p class="font-display italic text-xl text-olive">Signature Apricot Brioche</p>
+                  <p class="text-xs text-olive/60 mt-1">Expected at: asstes/hero.png</p>
                 </div>
-
-                <span class="placeholder-tag">HERO-01 · 4:5 · 1600×2000px</span>
               </div>
             </div>
 
@@ -918,57 +906,52 @@
         </div>
 
         <div class="golden-split gap-8 lg:gap-[var(--space-7)]">
-          <!-- Left (61.8%): Wide 16:10 Editorial Studio Image Placeholder -->
+          <!-- Left (61.8%): Wide 16:10 Editorial Studio Image -->
           <div class="reveal">
             <div class="squircle-lg bg-flour-warm p-3 border border-olive/8">
               <div
-                class="photo-placeholder aspect-[16/10] w-full flex flex-col items-center justify-center p-6 sm:p-8 text-center"
-                style="border-radius: 20px;"
+                class="photo-placeholder aspect-[16/10] w-full relative overflow-hidden"
+                style="border-radius: 20px; border-style: solid; border-color: rgba(23, 39, 19, 0.08);"
                 data-asset-slot="story-atelier"
-                role="img"
-                aria-label="Placeholder for Bakery Atelier and Baker Shaping Sourdough Photography"
               >
-                <div
-                  class="absolute inset-0 pointer-events-none"
-                  style="background: linear-gradient(135deg, rgba(255, 207, 196, 0.32) 0%, rgba(255, 251, 245, 0.6) 55%, rgba(86, 170, 105, 0.14) 100%);"
-                ></div>
-                <div class="relative z-10 flex flex-col items-center gap-3">
-                  <svg width="104" height="78" viewBox="0 0 120 90" fill="none" aria-hidden="true" class="text-olive/75">
-                    <ellipse cx="60" cy="60" rx="46" ry="20" fill="#FFCFC4" fill-opacity="0.45" stroke="currentColor" stroke-width="1.8" />
-                    <path d="M22 58C26 36 42 26 60 26C78 26 94 36 98 58" stroke="currentColor" stroke-width="1.8" />
-                    <path d="M44 34L54 46M62 30L72 44M78 36L86 48" stroke="#FF7340" stroke-width="2" stroke-linecap="round" />
-                  </svg>
+                <img
+                  src="asstes/story-01.png"
+                  alt="The morning baking bench at Soléa Bakehouse with hand-shaped sourdough and laminated pastry"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-flour-warm">
                   <p class="font-display italic text-xl text-olive">The Morning Bench</p>
-                  <p class="text-xs text-olive/60 max-w-[30ch]">Replace with warm candid photography of dough lamination or stone-deck hearth</p>
+                  <p class="text-xs text-olive/60 mt-1">Expected at: asstes/story-01.png</p>
                 </div>
-                <span class="placeholder-tag">STORY-01 · 16:10 · 1920×1200px</span>
               </div>
             </div>
           </div>
 
           <!-- Right (38.2%): Editorial Narrative -->
-          <div class="reveal reveal-delay-1 flex flex-col gap-5 sm:gap-6">
-            <p class="text-olive/80 leading-[1.65]" style="font-size: var(--text-body);">
+          <div class="reveal reveal-delay-1 flex flex-col justify-center gap-6">
+            <p class="text-olive/80 leading-[1.68]" style="font-size: var(--text-body-lg);">
               Soléa began with a single terracotta crock of wild starter and an obsession with the crackle of a caramelized crust. We mill heirloom grains in-house, fold cultured butter at cellar temperatures, and let every dough rest for two full days before it ever meets stone.
             </p>
 
-            <blockquote class="pl-5 border-l-2 border-apricot">
+            <blockquote class="border-l-2 border-apricot pl-5 py-1">
               <p class="font-display italic text-xl sm:text-2xl text-olive leading-snug">
                 “Good pastry shouldn’t feel precious. It should leave flakes on your coat and warmth in your palms.”
               </p>
-              <footer class="mt-2 text-sm font-medium text-olive/65">
+              <footer class="mt-2.5 text-sm font-medium text-olive/65">
                 — Maya Sen, Head Baker &amp; Founder
               </footer>
             </blockquote>
 
-            <div class="grid grid-cols-2 gap-5 pt-4 border-t border-olive/10">
+            <div class="grid grid-cols-2 gap-4 pt-3 border-t border-olive/10">
               <div>
                 <p class="font-display text-3xl font-medium text-apricot tabular-nums">48h</p>
-                <p class="text-sm text-olive/70 mt-0.5">Cold fermentation window</p>
+                <p class="text-xs sm:text-sm text-olive/70 mt-1">Cold fermentation window</p>
               </div>
               <div>
                 <p class="font-display text-3xl font-medium text-pistachio-deep tabular-nums">27</p>
-                <p class="text-sm text-olive/70 mt-0.5">Butter-laminated layers</p>
+                <p class="text-xs sm:text-sm text-olive/70 mt-1">Butter-laminated layers</p>
               </div>
             </div>
           </div>
@@ -1061,39 +1044,37 @@
             </button>
           </div>
 
-          <!-- Right (61.8%): Dynamic Craft Visual Showcase Placeholder -->
+          <!-- Right (61.8%): Dynamic Craft Visual Showcase -->
           <div class="reveal reveal-delay-1 flex">
             <div class="w-full squircle-lg bg-olive-soft border border-flour/12 p-3 flex flex-col">
               <div
                 id="craft-visual-frame"
-                class="photo-placeholder flex-1 min-h-[250px] sm:min-h-[340px] flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300"
+                class="flex-1 min-h-[280px] sm:min-h-[380px] relative overflow-hidden transition-opacity duration-300"
                 style="border-radius: 20px; background-color: #21341C;"
                 data-asset-slot="craft-01"
               >
+                <img
+                  id="craft-visual-img"
+                  src="asstes/craft-01.png"
+                  alt="Freshly Milled Heirloom Grain"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center transition-transform duration-700"
+                  onerror="this.style.display='none';"
+                />
                 <div
                   id="craft-gradient"
                   class="absolute inset-0 pointer-events-none transition-all duration-500"
-                  style="background: radial-gradient(circle at 50% 45%, rgba(255, 115, 64, 0.24) 0%, rgba(23, 39, 19, 0.2) 70%);"
+                  style="background: linear-gradient(180deg, rgba(23, 39, 19, 0.08) 0%, rgba(23, 39, 19, 0.25) 50%, rgba(23, 39, 19, 0.86) 100%);"
                 ></div>
 
-                <div class="relative z-10 max-w-[34ch] space-y-3">
-                  <div class="w-12 h-12 mx-auto rounded-full bg-flour/10 border border-flour/15 flex items-center justify-center text-seashell">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 22V8" />
-                      <path d="M5 12H2a10 10 0 0 0 20 0h-3" />
-                      <path d="M12 8a4 4 0 0 0 4-4 4 4 0 0 0-4 4Z" />
-                      <path d="M12 8a4 4 0 0 1-4-4 4 4 0 0 1 4 4Z" />
-                    </svg>
-                  </div>
-                  <h3 id="craft-visual-title" class="font-display italic text-xl sm:text-2xl text-flour">
+                <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-10 max-w-[44ch] space-y-1.5">
+                  <h3 id="craft-visual-title" class="font-display italic text-xl sm:text-2xl text-flour drop-shadow-sm">
                     Freshly Milled Heirloom Grain
                   </h3>
-                  <p id="craft-visual-caption" class="text-xs sm:text-sm text-flour/75 leading-relaxed">
+                  <p id="craft-visual-caption" class="text-xs sm:text-sm text-flour/85 leading-relaxed">
                     Warm stone-milled flour dusting a maple worktable in early morning side light.
                   </p>
                 </div>
-
-                <span id="craft-visual-tag" class="placeholder-tag">CRAFT-01 · 16:10 · 1600×1000px</span>
               </div>
             </div>
           </div>
@@ -1299,33 +1280,25 @@
             </div>
           </div>
 
-          <!-- Right (38.2%): Storefront / Map Placeholder -->
+          <!-- Right (38.2%): Storefront Photo -->
           <div class="reveal reveal-delay-1 flex">
             <div class="w-full squircle-lg bg-seashell/50 p-3 flex flex-col">
               <div
-                class="photo-placeholder flex-1 min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center p-6 sm:p-8 text-center"
+                class="flex-1 min-h-[380px] sm:min-h-[460px] w-full relative overflow-hidden bg-flour-warm"
                 style="border-radius: 20px;"
                 data-asset-slot="storefront-exterior"
-                role="img"
-                aria-label="Placeholder for Soléa Bakehouse Storefront or Map Preview"
               >
-                <div
-                  class="absolute inset-0 pointer-events-none"
-                  style="background: radial-gradient(circle at 50% 45%, rgba(86, 170, 105, 0.16) 0%, rgba(255, 251, 245, 0.85) 75%);"
-                ></div>
-                <div class="relative z-10 flex flex-col items-center gap-4">
-                  <span class="w-14 h-14 rounded-full bg-apricot/15 text-apricot flex items-center justify-center">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                  </span>
+                <img
+                  src="asstes/storefront.png"
+                  alt="Sunlit exterior window and counter of Soléa Bakehouse in Indiranagar"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-flour-warm">
                   <p class="font-display italic text-2xl text-olive">Find the Warm Window</p>
-                  <p class="text-xs text-olive/65 max-w-[26ch]">
-                    Replace with sunlit storefront exterior photo or interactive map embed
-                  </p>
+                  <p class="text-xs text-olive/65 mt-1">Expected at: asstes/storefront.png</p>
                 </div>
-                <span class="placeholder-tag">STORE-01 · 4:5 · 1200×1500px</span>
               </div>
             </div>
           </div>
@@ -1460,7 +1433,7 @@
           category: 'viennoiserie',
           featured: true,
           badge: 'Signature',
-          slot: 'PROD-01 · 4:5 · 1200×1500px',
+          image: 'asstes/prod-01.png',
           accentBg:
             'radial-gradient(circle at 50% 42%, rgba(255, 115, 64, 0.28) 0%, rgba(255, 207, 196, 0.35) 55%, rgba(246, 237, 226, 0.92) 100%)',
           shortNote: 'Caramelized orchard apricot over 27-layer laminated honey brioche.',
@@ -1476,7 +1449,7 @@
           category: 'viennoiserie',
           featured: true,
           badge: 'Bestseller',
-          slot: 'PROD-02 · 4:5 · 1200×1500px',
+          image: 'asstes/prod-02.png',
           accentBg:
             'radial-gradient(circle at 50% 42%, rgba(86, 170, 105, 0.24) 0%, rgba(255, 251, 245, 0.7) 58%, rgba(246, 237, 226, 0.94) 100%)',
           shortNote: 'Twice-baked croissant filled with roasted green pistachio praline.',
@@ -1492,7 +1465,7 @@
           category: 'sourdough',
           featured: true,
           badge: '48h Levain',
-          slot: 'PROD-03 · 4:5 · 1200×1500px',
+          image: 'asstes/prod-03.png',
           accentBg:
             'radial-gradient(circle at 50% 42%, rgba(23, 39, 19, 0.14) 0%, rgba(255, 207, 196, 0.26) 55%, rgba(246, 237, 226, 0.95) 100%)',
           shortNote: 'Stone-milled Emmer & Red Fife loaf with a blistered mahogany crust.',
@@ -1508,7 +1481,7 @@
           category: 'patisserie',
           featured: true,
           badge: 'Fresh Today',
-          slot: 'PROD-04 · 4:5 · 1200×1500px',
+          image: 'asstes/prod-04.png',
           accentBg:
             'radial-gradient(circle at 50% 42%, rgba(255, 115, 64, 0.2) 0%, rgba(255, 251, 245, 0.8) 60%, rgba(255, 207, 196, 0.3) 100%)',
           shortNote: 'Bright Japanese yuzu curd set in a crisp almond pâte sucrée shell.',
@@ -1524,7 +1497,7 @@
           category: 'seasonal',
           featured: true,
           badge: 'Seasonal',
-          slot: 'PROD-05 · 4:5 · 1200×1500px',
+          image: 'asstes/prod-05.png',
           accentBg:
             'radial-gradient(circle at 50% 42%, rgba(255, 115, 64, 0.3) 0%, rgba(255, 207, 196, 0.42) 52%, rgba(246, 237, 226, 0.92) 100%)',
           shortNote: 'Candied citrus segments nestled in freshly mortared green cardamom cream.',
@@ -1540,7 +1513,7 @@
           category: 'seasonal',
           featured: true,
           badge: 'Limited Batch',
-          slot: 'PROD-06 · 4:5 · 1200×1500px',
+          image: 'asstes/prod-06.png',
           accentBg:
             'radial-gradient(circle at 50% 42%, rgba(255, 207, 196, 0.5) 0%, rgba(86, 170, 105, 0.14) 55%, rgba(246, 237, 226, 0.95) 100%)',
           shortNote: 'Rustic buckwheat-butter pastry folded over jammy black figs.',
@@ -1556,7 +1529,7 @@
           category: 'sourdough',
           featured: false,
           badge: '11:00 Pull',
-          slot: 'PROD-07 · 4:5 · 1200×1500px',
+          image: 'asstes/prod-07.png',
           accentBg:
             'radial-gradient(circle at 50% 42%, rgba(86, 170, 105, 0.22) 0%, rgba(246, 237, 226, 0.92) 68%)',
           shortNote: 'High-hydration sourdough slab dimpled with cold-pressed olive oil.',
@@ -1572,7 +1545,7 @@
           category: 'patisserie',
           featured: false,
           badge: 'Patisserie',
-          slot: 'PROD-08 · 4:5 · 1200×1500px',
+          image: 'asstes/prod-08.png',
           accentBg:
             'radial-gradient(circle at 50% 42%, rgba(255, 115, 64, 0.18) 0%, rgba(255, 207, 196, 0.34) 58%, rgba(246, 237, 226, 0.94) 100%)',
           shortNote: 'Blistered Madagascar vanilla custard in flaky inverted puff pastry.',
@@ -1589,34 +1562,34 @@
         {
           title: 'Freshly Milled Heirloom Grain',
           caption:
-            'Close-up texture shot of warm stone-milled flour dusting a maple worktable in early morning side light.',
-          tag: 'CRAFT-01 · 16:10 · 1600×1000px',
+            'Warm stone-milled flour dusting a maple worktable in early morning side light.',
+          image: 'asstes/craft-01.png',
           gradient:
-            'radial-gradient(circle at 50% 45%, rgba(255, 115, 64, 0.24) 0%, rgba(23, 39, 19, 0.2) 70%)',
+            'linear-gradient(180deg, rgba(23, 39, 19, 0.08) 0%, rgba(23, 39, 19, 0.25) 50%, rgba(23, 39, 19, 0.86) 100%)',
         },
         {
           title: 'Twenty-Seven Cold Butter Folds',
           caption:
             'Cross-section of laminated dough sheets resting in our 14°C pastry room before hand-cutting.',
-          tag: 'CRAFT-02 · 16:10 · 1600×1000px',
+          image: 'asstes/craft-01.png',
           gradient:
-            'radial-gradient(circle at 50% 45%, rgba(255, 207, 196, 0.26) 0%, rgba(23, 39, 19, 0.2) 70%)',
+            'linear-gradient(180deg, rgba(23, 39, 19, 0.08) 0%, rgba(23, 39, 19, 0.25) 50%, rgba(23, 39, 19, 0.86) 100%)',
         },
         {
           title: 'Copper-Pan Orchard Compotes',
           caption:
             'Simmering roasted apricots, green pistachio praline, and citrus zests prepared in small daily batches.',
-          tag: 'CRAFT-03 · 16:10 · 1600×1000px',
+          image: 'asstes/craft-01.png',
           gradient:
-            'radial-gradient(circle at 50% 45%, rgba(255, 115, 64, 0.3) 0%, rgba(86, 170, 105, 0.14) 68%)',
+            'linear-gradient(180deg, rgba(23, 39, 19, 0.08) 0%, rgba(23, 39, 19, 0.25) 50%, rgba(23, 39, 19, 0.86) 100%)',
         },
         {
           title: 'Stone-Deck Steam Hearth',
           caption:
             'Golden loaves and viennoiserie emerging on wooden peels with crackling caramelized crusts.',
-          tag: 'CRAFT-04 · 16:10 · 1600×1000px',
+          image: 'asstes/craft-01.png',
           gradient:
-            'radial-gradient(circle at 50% 45%, rgba(86, 170, 105, 0.26) 0%, rgba(23, 39, 19, 0.22) 70%)',
+            'linear-gradient(180deg, rgba(23, 39, 19, 0.08) 0%, rgba(23, 39, 19, 0.25) 50%, rgba(23, 39, 19, 0.86) 100%)',
         },
       ];
 
@@ -1734,29 +1707,30 @@
           card.innerHTML = `
             <div class="carousel-surface bg-flour squircle-lg p-2.5 sm:p-3 border border-olive/10">
               <div
-                class="photo-placeholder aspect-[4/5] w-full flex flex-col items-center justify-center p-4 sm:p-6 text-center"
-                style="border-radius: 20px;"
+                class="aspect-[4/5] w-full relative overflow-hidden bg-flour-warm"
+                style="border-radius: 20px; border: 1px solid rgba(23, 39, 19, 0.08);"
                 data-asset-slot="${item.id}"
               >
-                <div class="absolute inset-0 pointer-events-none" style="background: ${item.accentBg};"></div>
-                <span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-flour/90 text-pistachio-deep border border-olive/8">
+                <img
+                  src="${item.image}"
+                  alt="${item.name}"
+                  decoding="async"
+                  class="w-full h-full object-cover object-center"
+                  onerror="this.style.display='none';"
+                />
+                <span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-flour/95 text-pistachio-deep border border-olive/8">
                   ${item.badge}
                 </span>
-                <div class="relative z-10 flex flex-col items-center gap-2 sm:gap-3 scale-90 sm:scale-100">
-                  ${getPastrySvg(item.category)}
-                  <span class="text-[11px] sm:text-xs text-olive/60 font-medium">Product Photo Slot</span>
-                </div>
-                <span class="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 z-10 px-2.5 py-1 sm:px-3 sm:py-1 rounded-full font-display text-xs sm:text-sm font-semibold bg-flour/95 text-olive border border-olive/10 shadow-sm tabular-nums">
+                <span class="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 z-10 px-2.5 py-1 sm:px-3 sm:py-1 rounded-full font-display text-xs sm:text-sm font-semibold bg-flour/95 text-olive border border-olive/10 tabular-nums">
                   ${item.price}
                 </span>
-                <span class="placeholder-tag">${item.slot}</span>
               </div>
 
               <div class="px-1.5 sm:px-2 pt-2.5 sm:pt-3 pb-0.5">
-                <h3 class="font-display text-base sm:text-xl font-medium text-olive leading-tight">
+                <h3 class="font-display text-base sm:text-xl font-medium text-olive leading-tight truncate">
                   ${item.name}
                 </h3>
-                <p class="center-only-meta mt-1 text-xs sm:text-sm text-olive/72 leading-snug line-clamp-2">
+                <p class="center-only-meta mt-1 text-xs sm:text-sm text-olive/72 leading-snug line-clamp-2 min-h-[2.4em]">
                   ${item.shortNote}
                 </p>
                 <div class="center-only-meta mt-1.5 flex items-center justify-between text-[11px] sm:text-xs font-semibold text-olive">
@@ -1783,12 +1757,26 @@
           dot.type = 'button';
           dot.setAttribute('role', 'tab');
           dot.setAttribute('aria-label', `Show ${item.name}`);
-          dot.className = 'h-2.5 rounded-full transition-all duration-300 cursor-pointer';
+          dot.className = 'h-2.5 rounded-full transition-all duration-200 cursor-pointer';
           dot.addEventListener('click', () => goToSlide(index));
           dotsWrap.appendChild(dot);
         });
 
         updateCarouselSlots();
+
+        // Pre-decode featured images off the main thread when idle so first swipe never stutters
+        const warmDecode = () => {
+          stage.querySelectorAll('img').forEach((img) => {
+            if (typeof img.decode === 'function') {
+              img.decode().catch(() => {});
+            }
+          });
+        };
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(warmDecode, { timeout: 1200 });
+        } else {
+          setTimeout(warmDecode, 300);
+        }
       }
 
       function getRelativeOffset(index, current, len) {
@@ -1808,8 +1796,11 @@
           else if (offset === -2) slot = 'far-left';
           else if (offset === 2) slot = 'far-right';
 
-          card.setAttribute('data-slot', slot);
-          card.setAttribute('aria-hidden', offset === 0 || Math.abs(offset) === 1 ? 'false' : 'true');
+          if (card.getAttribute('data-slot') !== slot) {
+            card.setAttribute('data-slot', slot);
+          }
+          const isVisible = offset === 0 || Math.abs(offset) === 1;
+          card.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
         });
 
         // Update counter
@@ -1819,7 +1810,7 @@
         Array.from(dotsWrap.children).forEach((dot, idx) => {
           const isActive = idx === activeIndex;
           dot.setAttribute('aria-selected', String(isActive));
-          dot.style.width = isActive ? '28px' : '10px';
+          dot.style.width = isActive ? '24px' : '10px';
           dot.style.backgroundColor = isActive ? '#FF7340' : 'rgba(23, 39, 19, 0.2)';
         });
       }
@@ -1846,14 +1837,16 @@
         }
       });
 
-      // Touch & Pointer Swipe Support (Mobile + Trackpad Drag)
+      // Ultra-light Touch Swipe Support (Responsive 30px threshold, zero layout reads)
       let startX = 0;
+      let startY = 0;
       let isDragging = false;
 
       stage.addEventListener(
         'touchstart',
         (e) => {
           startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
           isDragging = true;
         },
         { passive: true }
@@ -1865,9 +1858,18 @@
           if (!isDragging) return;
           isDragging = false;
           const deltaX = e.changedTouches[0].clientX - startX;
-          if (Math.abs(deltaX) > 42) {
+          const deltaY = e.changedTouches[0].clientY - startY;
+          if (Math.abs(deltaX) > 30 && Math.abs(deltaX) > Math.abs(deltaY)) {
             goToSlide(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
           }
+        },
+        { passive: true }
+      );
+
+      stage.addEventListener(
+        'touchcancel',
+        () => {
+          isDragging = false;
         },
         { passive: true }
       );
@@ -1884,7 +1886,7 @@
             goToSlide(e.deltaX > 0 ? activeIndex + 1 : activeIndex - 1);
             setTimeout(() => {
               wheelLock = false;
-            }, 420);
+            }, 360);
           }
         },
         { passive: false }
@@ -1897,9 +1899,9 @@
          ---------------------------------------------------------------------- */
       const craftTabs = document.querySelectorAll('.craft-tab');
       const craftFrame = document.getElementById('craft-visual-frame');
+      const craftImg = document.getElementById('craft-visual-img');
       const craftTitle = document.getElementById('craft-visual-title');
       const craftCaption = document.getElementById('craft-visual-caption');
-      const craftTag = document.getElementById('craft-visual-tag');
       const craftGradient = document.getElementById('craft-gradient');
 
       craftTabs.forEach((tab) => {
@@ -1916,11 +1918,14 @@
             t.classList.toggle('border-transparent', !selected);
           });
 
-          craftFrame.style.opacity = '0.45';
+          craftFrame.style.opacity = '0.55';
           setTimeout(() => {
+            if (craftImg && data.image) {
+              craftImg.src = data.image;
+              craftImg.alt = data.title;
+            }
             craftTitle.textContent = data.title;
             craftCaption.textContent = data.caption;
-            craftTag.textContent = data.tag;
             craftGradient.style.background = data.gradient;
             craftFrame.style.opacity = '1';
           }, 150);
@@ -1945,16 +1950,21 @@
 
           card.innerHTML = `
             <div
-              class="photo-placeholder aspect-[4/5] w-full flex flex-col items-center justify-center p-3 sm:p-5 text-center transition-transform duration-500 group-hover:scale-[1.015]"
-              style="border-radius: 16px;"
+              class="photo-placeholder aspect-[4/5] w-full relative overflow-hidden transition-transform duration-500 group-hover:scale-[1.015]"
+              style="border-radius: 16px; border-style: solid; border-color: rgba(23, 39, 19, 0.08);"
               data-asset-slot="menu-${item.id}"
             >
               <div class="absolute inset-0 pointer-events-none" style="background: ${item.accentBg};"></div>
-              <span class="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-flour/90 text-pistachio-deep">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                loading="lazy"
+                class="relative z-[1] w-full h-full object-cover object-center"
+                onerror="this.style.display='none';"
+              />
+              <span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-flour/95 text-pistachio-deep border border-olive/10 shadow-sm">
                 ${item.badge}
               </span>
-              <div class="relative z-10 scale-75 sm:scale-100">${getPastrySvg(item.category)}</div>
-              <span class="placeholder-tag">${item.slot}</span>
             </div>
             <div class="px-1 sm:px-2 pt-2.5 sm:pt-3.5 pb-1 flex-1 flex flex-col justify-between gap-1.5">
               <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-0.5 sm:gap-2">
@@ -2010,13 +2020,16 @@
 
       function openProductModal(item) {
         lastFocusedEl = document.activeElement;
+        modalVisual.style.borderStyle = 'solid';
+        modalVisual.style.borderColor = 'rgba(23, 39, 19, 0.08)';
         modalVisual.innerHTML = `
           <div class="absolute inset-0 pointer-events-none" style="background: ${item.accentBg};"></div>
-          <div class="relative z-10 flex flex-col items-center gap-3">
-            ${getPastrySvg(item.category)}
-            <span class="text-xs text-olive/65 font-medium">High-Res Photo Slot</span>
-          </div>
-          <span class="placeholder-tag">${item.slot}</span>
+          <img
+            src="${item.image}"
+            alt="${item.name}"
+            class="relative z-[1] w-full h-full object-cover object-center"
+            onerror="this.style.display='none';"
+          />
         `;
         modalBadge.textContent = item.badge;
         modalTitle.textContent = item.name;
