@@ -13,9 +13,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,50..100,0..1,300..700;1,9..144,50..100,0..1,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,50..100,0..1,400..600;1,9..144,50..100,0..1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=block"
     rel="stylesheet"
   />
+  <script>
+    (function () {
+      var revealed = false;
+      function markReady() {
+        if (revealed) return;
+        revealed = true;
+        document.documentElement.classList.add('fonts-ready');
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(markReady);
+        setTimeout(markReady, 900);
+      } else {
+        markReady();
+      }
+    })();
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -478,6 +494,9 @@
     .hero-enter {
       opacity: 0;
       transform: translateY(18px);
+    }
+
+    html.fonts-ready .hero-enter {
       animation: heroFadeUp 760ms var(--ease-spring) forwards;
     }
 
